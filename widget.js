@@ -13,7 +13,9 @@
   window.__scalelabWidget = true;
 
   // ── Conversation state ──────────────────────────────────────────────────────
-  const STORAGE_KEY = "scalelab-chat-v2";
+  // v3: assistant turns carry the server's signature (`sig`), which the backend
+  // requires when they are sent back. Older stored conversations have none.
+  const STORAGE_KEY = "scalelab-chat-v3";
   const savedState = (() => {
     try { return JSON.parse(sessionStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
   })();
@@ -533,7 +535,7 @@
       const data = await fetchAI(history);
       const reply = data.content || "";
       removeTyping();
-      history.push({ role: "assistant", content: reply });
+      history.push({ role: "assistant", content: reply, sig: data.sig });
       persistHistory();
       addMessage("bot", reply);
       setConnectionState(true);
@@ -573,7 +575,7 @@
       }]).then(data => {
         const reply = data.content || "";
         removeTyping();
-        history.push({ role: "assistant", content: reply });
+        history.push({ role: "assistant", content: reply, sig: data.sig });
         persistHistory();
         addMessage("bot", reply);
         setConnectionState(true);

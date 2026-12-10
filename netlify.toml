@@ -18,3 +18,25 @@
   status = 200
   force = true
   signed = "LANDING_PROXY_SIGNING_SECRET"
+
+# Security headers on every response.
+# - HSTS covers subdomains: www and receptionist both serve HTTPS. Any new
+#   subdomain must serve HTTPS too, or browsers that visited this site refuse it.
+# - Referrer-Policy matches the staffing page's own <meta name="referrer">: tracked
+#   arrival URLs carry a link token, so only the origin is ever sent.
+# - The Content Security Policy is REPORT-ONLY: browsers log violations to the
+#   console and block nothing. Once a clean run shows no violations, rename the
+#   key to Content-Security-Policy to enforce it. The sha256 values are the
+#   inline <script> blocks in index.html (2) and staffing/index.html (1): editing
+#   one of those blocks changes its hash, so update the value here as well.
+#   style-src allows inline styles because widget.js injects its own <style>.
+#   A new third-party service (embed, form, analytics) needs its origin added.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-h6In8VwNM4VH1zbAfNFemJGfpjjoNIYrEyj4AARBpAM=' 'sha256-1+tYVvhu5N3jwcafJPDvteN0ltkuRyU8RZDH+7AeCQk=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://scalelab-agent-production.up.railway.app https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://calendar.google.com https://www.youtube-nocookie.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; frame-ancestors 'none'"
