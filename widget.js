@@ -51,6 +51,7 @@
       box-shadow: 0 4px 20px rgba(0,0,0,0.4);
       animation: sla-fade-in 0.3s ease;
       cursor: pointer;
+      display: none;
     }
 
     /* ── Bubble button ── */
@@ -117,13 +118,16 @@
       transform: translateY(16px) scale(0.97);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s ease;
+      visibility: hidden;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s ease, visibility 0s linear 0.25s;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
     #sla-window.sla-visible {
       transform: translateY(0) scale(1);
       opacity: 1;
       pointer-events: all;
+      visibility: visible;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s ease, visibility 0s;
     }
 
     /* ── Header ── */
@@ -160,6 +164,24 @@
       font-size: 11px;
       color: #7da8be;
     }
+    #sla-book {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: #00D4FF;
+      color: #020D18;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    #sla-book:hover { background: #4ADFFF; }
+    #sla-book:focus-visible { outline: 2px solid #e8f4f8; outline-offset: 2px; }
     #sla-status-dot {
       width: 7px;
       height: 7px;
@@ -319,11 +341,11 @@
     }
 
     /* ── Mobile ── */
+    /* The window sits above the launcher so the close bubble never covers the send button. */
     @media (max-width: 420px) {
       #sla-window {
-        right: 0; left: 0; bottom: 0;
-        width: 100%; height: 70vh;
-        border-radius: 16px 16px 0 0;
+        right: 8px; left: 8px; bottom: 86px;
+        width: auto; height: calc(100vh - 160px); max-height: 560px;
       }
       #sla-launcher { right: 16px; bottom: 16px; }
     }
@@ -392,6 +414,7 @@
         <span>Website assistant</span>
       </div>
       <div id="sla-status-dot" role="status" aria-label="Checking assistant availability"></div>
+      <a id="sla-book" href="https://calendar.app.google/PmFDr6adbhfcExeWA" target="_blank" rel="noopener" data-booking-cta="chat">Book a call</a>
     </div>
     <div id="sla-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
     <div id="sla-input-area">
@@ -409,7 +432,7 @@
   const launcher = document.createElement("div");
   launcher.id = "sla-launcher";
   launcher.innerHTML = `
-    <div id="sla-tooltip">Questions? Ask ScaleLab.</div>
+    <div id="sla-tooltip" aria-hidden="true">Questions? Ask ScaleLab.</div>
     <button id="sla-bubble" aria-label="Open chat" aria-expanded="false" aria-controls="sla-window">
       ${HEX_LOGO_DARK}
       <svg class="sla-icon-close" viewBox="0 0 24 24">
@@ -418,6 +441,9 @@
       <div id="sla-badge">1</div>
     </button>
   `;
+
+  // Closed: nothing inside the window can take focus.
+  win.inert = true;
 
   document.body.appendChild(win);
   document.body.appendChild(launcher);
@@ -545,7 +571,7 @@
       removeTyping();
       setConnectionState(false);
       addMessage("bot", err.name === "AbortError" ? "The response took too long. Please try sending your message again." : "The assistant is temporarily unavailable. Please try again shortly.");
-      console.error("[Beacon Widget]", err.message);
+      console.error("[ScaleLab chat]", err.message);
     } finally {
       setLoading(false);
       inputEl.focus();
@@ -555,6 +581,7 @@
   // ── Open / close ────────────────────────────────────────────────────────────
   function openWidget() {
     isOpen = true;
+    win.inert = false;
     win.classList.add("sla-visible");
     win.setAttribute("aria-hidden", "false");
     launcher.classList.add("sla-open");
@@ -571,7 +598,7 @@
       showTyping();
       fetchAI([{
         role: "user",
-        content: "[System: The customer just opened the chat widget. Greet them warmly and ask your first qualifying question.]"
+        content: "[System: The visitor just opened the chat. Greet them briefly and ask your first question.]"
       }]).then(data => {
         const reply = data.content || "";
         removeTyping();
@@ -582,13 +609,14 @@
       }).catch(() => {
         removeTyping();
         setConnectionState(false);
-        addMessage("bot", "Hi there! 👋 What type of service are you looking for today?");
+        addMessage("bot", "Hi! I couldn't connect just now. Try sending your question, or book a free 30-minute strategy call with the button above.");
       }).finally(() => setLoading(false));
     }
   }
 
   function closeWidget() {
     isOpen = false;
+    win.inert = true;
     win.classList.remove("sla-visible");
     win.setAttribute("aria-hidden", "true");
     launcher.classList.remove("sla-open");
@@ -614,17 +642,29 @@
     }
   });
 
-  // Close on Escape
+  // Close on Escape (unless a dialog such as the booking dialog is open on top)
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isOpen) closeWidget();
+    if (e.key !== "Escape" || !isOpen || document.querySelector("dialog[open]")) return;
+    const focusWasInside = win.contains(document.activeElement);
+    closeWidget();
+    if (focusWasInside) bubble.focus();
   });
 
-  // Auto-show tooltip after 3 seconds, hide after 6s
-  setTimeout(() => {
-    if (!isOpen) tooltip.style.display = "block";
-    setTimeout(() => {
-      if (!isOpen) tooltip.style.display = "none";
-    }, 6000);
-  }, 3000);
+  // Tooltip: at most once per browser session, only after the visitor has scrolled
+  // past the first screen (so it never competes with the hero), never on small
+  // screens or once a conversation exists. Hides itself after 6 seconds.
+  const TOOLTIP_KEY = "scalelab-chat-tooltip-shown";
+  function onScrollForTooltip() {
+    if (window.scrollY < window.innerHeight) return;
+    window.removeEventListener("scroll", onScrollForTooltip);
+    if (isOpen || greeted || window.innerWidth < 720) return;
+    try {
+      if (sessionStorage.getItem(TOOLTIP_KEY)) return;
+      sessionStorage.setItem(TOOLTIP_KEY, "1");
+    } catch { return; }
+    tooltip.style.display = "block";
+    setTimeout(() => { tooltip.style.display = "none"; }, 6000);
+  }
+  window.addEventListener("scroll", onScrollForTooltip, { passive: true });
 
 })();
