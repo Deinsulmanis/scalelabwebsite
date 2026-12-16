@@ -19,10 +19,10 @@
   <meta name="description" content="ScaleLab AI builds and runs B2B cold email: sending domains and inboxes, deliverability, verified prospect data, personalized copy and reply handling." />
   <meta name="geo.region"    content="CA-BC" />
   <meta name="geo.placename" content="New Westminster, British Columbia" />
-  <meta name="theme-color" content="#020D18" />
+  <meta name="theme-color" content="#EDF2F5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Mona+Sans:wght@400..600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://scalelabai.ca/" />
@@ -31,6 +31,11 @@
   <meta property="og:url" content="https://scalelabai.ca/" />
   <meta property="og:title" content="Cold email that gets answered | ScaleLab AI" />
   <meta property="og:description" content="Done-for-you B2B cold email from ScaleLab: protected sending infrastructure, verified prospect data, personalized copy and reply handling, tracked from first email to booked call." />
+  <meta property="og:image" content="https://scalelabai.ca/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Cold email that gets answered. ScaleLab AI, done-for-you cold email for B2B companies." />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Organization structured data -->
   <script type="application/ld+json">
@@ -132,11 +137,15 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- AMBIENT BACKGROUND -->
-  <div class="sl-bg-stage" aria-hidden="true">
-    <div class="sl-blob sl-blob--cyan"></div>
-    <div class="sl-blob sl-blob--violet"></div>
-  </div>
+  <!-- ScaleLab mark, drawn once and reused. Lines follow the text colour; the centre is --mark-core. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="mark" viewBox="0 0 56 56" fill="none" stroke="currentColor">
+      <path d="M28 4l24 13v22L28 52 4 39V17z" stroke-width="2"/>
+      <path d="M28 14l16 9v10l-16 9-16-9V23zM4 17l8 6M52 17l-8 6M4 39l8-6M52 39l-8-6M28 4v10M28 52V42" stroke-width="1.25"/>
+      <g fill="currentColor" stroke="none"><circle cx="28" cy="4" r="3"/><circle cx="52" cy="17" r="3"/><circle cx="52" cy="39" r="3"/><circle cx="28" cy="52" r="3"/><circle cx="4" cy="39" r="3"/><circle cx="4" cy="17" r="3"/></g>
+      <circle class="mark-core" cx="28" cy="28" r="5" stroke="none"/>
+    </symbol>
+  </svg>
 
   <div id="app">
 
@@ -144,25 +153,8 @@
   <header class="nav" id="nav">
     <nav class="nav-inner" aria-label="Main">
       <a href="#top" class="nav-logo" aria-label="ScaleLab AI, back to top">
-        <svg class="nav-logo-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-          <polygon points="28,4 52,17 52,39 28,52 4,39 4,17" stroke="#00D4FF" stroke-width="1.5" fill="none"/>
-          <polygon points="28,14 44,23 44,33 28,42 12,33 12,23" stroke="#00D4FF" stroke-width="1" fill="none" opacity="0.5"/>
-          <line x1="4"  y1="17" x2="12" y2="23" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-          <line x1="52" y1="17" x2="44" y2="23" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-          <line x1="4"  y1="39" x2="12" y2="33" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-          <line x1="52" y1="39" x2="44" y2="33" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-          <line x1="28" y1="4"  x2="28" y2="14" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-          <line x1="28" y1="52" x2="28" y2="42" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-          <circle cx="28" cy="28" r="4"   fill="#00D4FF" opacity="0.9"/>
-          <circle cx="28" cy="28" r="2"   fill="#ffffff"/>
-          <circle cx="28" cy="4"  r="2.5" fill="#00D4FF"/>
-          <circle cx="52" cy="17" r="2.5" fill="#00D4FF"/>
-          <circle cx="52" cy="39" r="2.5" fill="#00D4FF"/>
-          <circle cx="28" cy="52" r="2.5" fill="#00D4FF"/>
-          <circle cx="4"  cy="39" r="2.5" fill="#00D4FF"/>
-          <circle cx="4"  cy="17" r="2.5" fill="#00D4FF"/>
-        </svg>
-        <span class="nav-logo-text">ScaleLab <span class="cyan">AI</span></span>
+        <svg class="nav-logo-icon" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="nav-logo-text">ScaleLab AI</span>
       </a>
       <ul class="nav-links" id="primaryNavigation">
         <li><a href="#system">System</a></li>
@@ -184,106 +176,101 @@
 
   <main id="main">
 
-  <!-- 1. HERO -->
+  <!-- 1. HERO: an annotated cold email. The margin notes are the services; the reply is the only warm thing. -->
   <section class="hero" id="top" aria-labelledby="heroTitle">
-    <div class="hero-grid-bg" aria-hidden="true"></div>
-    <svg class="hero-bglogo" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-      <polygon points="28,4 52,17 52,39 28,52 4,39 4,17" stroke="#00D4FF" stroke-width="1.5" fill="none"/>
-      <polygon points="28,14 44,23 44,33 28,42 12,33 12,23" stroke="#00D4FF" stroke-width="1" fill="none" opacity="0.5"/>
-      <line x1="4"  y1="17" x2="12" y2="23" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-      <line x1="52" y1="17" x2="44" y2="23" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-      <line x1="4"  y1="39" x2="12" y2="33" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-      <line x1="52" y1="39" x2="44" y2="33" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-      <line x1="28" y1="4"  x2="28" y2="14" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-      <line x1="28" y1="52" x2="28" y2="42" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-      <circle cx="28" cy="28" r="4" fill="#00D4FF" opacity="0.9"/>
-      <circle cx="28" cy="4"  r="2.5" fill="#00D4FF"/>
-      <circle cx="52" cy="17" r="2.5" fill="#00D4FF"/>
-      <circle cx="52" cy="39" r="2.5" fill="#00D4FF"/>
-      <circle cx="28" cy="52" r="2.5" fill="#00D4FF"/>
-      <circle cx="4"  cy="39" r="2.5" fill="#00D4FF"/>
-      <circle cx="4"  cy="17" r="2.5" fill="#00D4FF"/>
-    </svg>
+    <div class="container">
+      <h1 class="hero-headline" id="heroTitle">Cold email that gets&nbsp;answered.</h1>
 
-    <div class="container hero-inner">
-      <p class="hero-eyebrow mono"><span class="dot" aria-hidden="true"></span>Done-for-you cold email</p>
+      <div class="hero-body">
+        <div class="hero-copy">
+          <p class="hero-sub">
+            ScaleLab builds and runs your cold email end to end: sending domains and inboxes, deliverability, verified prospect data, personalized copy, follow-ups and reply handling. Your team gets the conversations.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://calendar.app.google/PmFDr6adbhfcExeWA" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-booking-cta="hero">Book a Strategy Call<span class="sr-only"> (opens Google Calendar in a new tab)</span></a>
+            <a href="#system" class="btn btn-ghost btn-lg">See How It Works</a>
+          </div>
+          <p class="hero-meta">Free 30-minute call. Answer a few quick questions, then pick a time.</p>
+        </div>
 
-      <h1 class="hero-headline" id="heroTitle">
-        Cold email that <span class="hero-headline-accent">gets answered.</span>
-      </h1>
-
-      <p class="hero-sub">
-        ScaleLab builds and runs your cold email end to end: sending domains and inboxes, deliverability, verified prospect data, personalized copy, follow-ups and reply handling. Your team gets the conversations.
-      </p>
-
-      <div class="hero-cta-row">
-        <a href="https://calendar.app.google/PmFDr6adbhfcExeWA" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-booking-cta="hero">
-          Book a Strategy Call<span class="sr-only"> (opens Google Calendar in a new tab)</span>
-          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </a>
-        <a href="#system" class="btn btn-ghost btn-lg">See How It Works</a>
+        <figure class="letter">
+          <ol class="letter-rows" aria-label="A cold email and its reply, with what ScaleLab handles at each part">
+            <li class="letter-row">
+              <p class="letter-part"><span class="letter-key">From</span>Sam, Northline IT</p>
+              <p class="letter-note"><strong>Deliverability</strong> Sent from a protected domain.</p>
+            </li>
+            <li class="letter-row">
+              <p class="letter-part"><span class="letter-key">To</span>Dana, operations director</p>
+              <p class="letter-note"><strong>Prospect data</strong> Verified before anything goes out.</p>
+            </li>
+            <li class="letter-row">
+              <div class="letter-part letter-part--body">
+                <p class="letter-subject">Your second depot in Surrey</p>
+                <p>Dana, I saw you're opening a second depot in Surrey this spring. New sites often lose weeks waiting on network and phones. We have them running before the doors open.</p>
+                <p>Worth 15 minutes next week?</p>
+              </div>
+              <p class="letter-note"><strong>Copywriting</strong> Written from what is actually known about Dana's company.</p>
+            </li>
+            <li class="letter-row">
+              <p class="letter-part letter-part--quiet"><span class="letter-key">4 days later</span>One thought on Surrey before it opens…</p>
+              <p class="letter-note"><strong>Follow-ups</strong> Sent when the first goes quiet.</p>
+            </li>
+            <li class="letter-row letter-row--reply">
+              <div class="letter-part">
+                <p class="letter-from">Dana replied</p>
+                <p class="letter-reply">Good timing, we're behind on exactly this. Does Tuesday at 10 work?</p>
+              </div>
+              <p class="letter-note"><strong>Reply handling</strong> Classified as interested and routed to your calendar.</p>
+            </li>
+            <li class="letter-row">
+              <p class="letter-part"><span class="letter-key">Booked</span>Tuesday, 10:00</p>
+              <p class="letter-note"><strong>Reporting</strong> Traced back to the first email.</p>
+            </li>
+          </ol>
+          <figcaption class="letter-caption">An example exchange. The people and companies are fictional.</figcaption>
+        </figure>
       </div>
-      <p class="hero-meta">Free 30-minute call. Answer a few quick questions, then pick a time.</p>
-
-      <ul class="capability-line mono" aria-label="What we run">
-        <li>Deliverability</li><li>Prospect Data</li><li>Copywriting</li><li>Follow-Ups</li><li>Reply Handling</li><li>Reporting</li>
-      </ul>
     </div>
   </section>
 
-  <!-- 2. HOW COLD EMAIL RUNS -->
-  <section class="section section--system" id="system" aria-labelledby="systemTitle">
+  <!-- 2. HOW COLD EMAIL RUNS: the bar warms from first contact to booked meeting -->
+  <section class="section section--pale" id="system" aria-labelledby="systemTitle">
     <div class="container">
-      <div class="section-header section-header--split sl-reveal">
-        <div>
-          <p class="section-eyebrow mono">How it runs</p>
-          <h2 class="section-title" id="systemTitle">From first email to <span class="cyan">real conversation.</span></h2>
-        </div>
+      <div class="section-header section-header--split">
+        <h2 class="section-title" id="systemTitle">From first email to real conversation.</h2>
         <p class="section-sub">Most cold email breaks between tools: one for data, one for sending, one for the inbox, one for the calendar, and nothing connecting them. ScaleLab runs every stage as one system.</p>
       </div>
 
-      <div class="flow sl-reveal" data-delay="1">
-        <div class="flow-rail" aria-hidden="true"><span class="flow-packet"></span></div>
-        <ol class="flow-stages">
-          <li class="flow-stage">
-            <span class="flow-node" aria-hidden="true"></span>
-            <span class="flow-index mono">01</span>
-            <h3 class="flow-verb">Find</h3>
+      <div class="stages-wrap sl-reveal">
+        <div class="temp-bar" aria-hidden="true"></div>
+        <ol class="stages">
+          <li class="stage">
+            <h3>Find</h3>
             <p>Define the market and build verified prospect data.</p>
-            <ul class="flow-signals"><li>Target market</li><li>Verified data</li></ul>
+            <ul class="stage-signals"><li>Target market</li><li>Verified data</li></ul>
           </li>
-          <li class="flow-stage">
-            <span class="flow-node" aria-hidden="true"></span>
-            <span class="flow-index mono">02</span>
-            <h3 class="flow-verb">Connect</h3>
+          <li class="stage">
+            <h3>Connect</h3>
             <p>Personalized emails and follow-ups from protected, monitored inboxes.</p>
-            <ul class="flow-signals"><li>Personalized copy</li><li>Managed inboxes</li></ul>
+            <ul class="stage-signals"><li>Personalized copy</li><li>Managed inboxes</li></ul>
           </li>
-          <li class="flow-stage">
-            <span class="flow-node" aria-hidden="true"></span>
-            <span class="flow-index mono">03</span>
-            <h3 class="flow-verb">Qualify</h3>
+          <li class="stage">
+            <h3>Qualify</h3>
             <p>Classify every reply and separate real interest from noise.</p>
-            <ul class="flow-signals"><li>Reply handling</li><li>Fit criteria</li></ul>
+            <ul class="stage-signals"><li>Reply handling</li><li>Fit criteria</li></ul>
           </li>
-          <li class="flow-stage">
-            <span class="flow-node" aria-hidden="true"></span>
-            <span class="flow-index mono">04</span>
-            <h3 class="flow-verb">Book</h3>
+          <li class="stage">
+            <h3>Book</h3>
             <p>Move interested prospects onto your calendar.</p>
-            <ul class="flow-signals"><li>Calendar routing</li><li>Confirmation</li></ul>
+            <ul class="stage-signals"><li>Calendar routing</li><li>Confirmation</li></ul>
           </li>
-          <li class="flow-stage flow-stage--end">
-            <span class="flow-node" aria-hidden="true"></span>
-            <span class="flow-index mono">05</span>
-            <h3 class="flow-verb">Track</h3>
+          <li class="stage">
+            <h3>Track</h3>
             <p>Tie every reply and meeting to the campaign and email that produced it.</p>
-            <ul class="flow-signals"><li>Email to meeting</li><li>Campaign reporting</li></ul>
+            <ul class="stage-signals"><li>Email to meeting</li><li>Campaign reporting</li></ul>
           </li>
         </ol>
-        <div class="flow-loop">
-          <span class="flow-loop-label mono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>What gets tracked informs who you email next</span>
-        </div>
+        <p class="stages-loop">What gets tracked informs who you email next.</p>
       </div>
     </div>
   </section>
@@ -291,71 +278,66 @@
   <!-- 3. SOLUTIONS -->
   <section class="section" id="solutions" aria-labelledby="solutionsTitle">
     <div class="container">
-      <div class="section-header sl-reveal">
-        <p class="section-eyebrow mono">What we run</p>
-        <h2 class="section-title" id="solutionsTitle">Cold email first. <span class="cyan">Connected to the rest of your pipeline.</span></h2>
+      <div class="section-header">
+        <h2 class="section-title" id="solutionsTitle">Cold email first. Connected to the rest of your pipeline.</h2>
         <p class="section-sub">Cold email is the core of what we build and operate. When replies and inquiries need somewhere to go, we connect the rest.</p>
       </div>
 
-      <div class="solutions-grid">
-        <article class="solution-card solution-card--featured sl-reveal">
-          <p class="solution-index mono">A · Core service</p>
-          <h3>Done-for-you cold email</h3>
-          <p class="solution-for">For B2B companies that want new conversations with the right buyers, without building and babysitting the sending infrastructure themselves.</p>
-          <p class="solution-built mono">What we build and run</p>
-          <ul class="chip-list">
+      <div class="services">
+        <article class="service service--core sl-reveal">
+          <p class="label">Core service</p>
+          <h3><span class="nowrap">Done-for-you</span> cold email</h3>
+          <p class="service-for">For B2B companies that want new conversations with the right buyers, without building and babysitting the sending infrastructure themselves.</p>
+          <h4 class="service-built">What we build and run</h4>
+          <ul class="ruled-list">
             <li>Sending domains &amp; inboxes</li><li>SPF, DKIM &amp; DMARC</li><li>Deliverability monitoring</li><li>Prospect research &amp; verification</li><li>Personalized copy</li><li>Follow-up sequences</li><li>Reply handling</li><li>Meeting booking</li><li>Campaign reporting</li>
           </ul>
-          <div class="solution-links">
-            <a href="#outbound" class="text-link" data-solution="outbound">See the cold email infrastructure <span aria-hidden="true">→</span></a>
-            <a href="/staffing/" class="text-link text-link--quiet" data-solution="outbound_staffing">Staffing agency? See the employer program <span aria-hidden="true">→</span></a>
+          <div class="service-links">
+            <a href="#outbound" class="text-link" data-solution="outbound">See the cold email infrastructure</a>
+            <a href="/staffing/" class="text-link text-link--quiet" data-solution="outbound_staffing">Staffing agency? See the employer program</a>
           </div>
         </article>
 
-        <article class="solution-card sl-reveal" data-delay="1">
-          <p class="solution-index mono">B · Alongside cold email</p>
-          <h3>Inbound Conversion</h3>
-          <p class="solution-for">For businesses already generating inquiries but losing opportunities through slow response, inconsistent follow-up or disconnected systems.</p>
-          <p class="solution-built mono">What we build</p>
-          <ul class="chip-list">
-            <li>Lead capture</li><li>Instant response</li><li>Qualification</li><li>Follow-up automation</li><li>Scheduling</li><li>CRM routing</li>
-          </ul>
-          <div class="solution-links">
-            <a href="#system" class="text-link" data-solution="inbound">See where it fits in the system <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
+        <div class="services-side sl-reveal" data-delay="1">
+          <article class="service">
+            <p class="label">Alongside cold email</p>
+            <h3>Inbound Conversion</h3>
+            <p class="service-for">For businesses already generating inquiries but losing opportunities through slow response, inconsistent follow-up or disconnected systems.</p>
+            <h4 class="service-built">What we build</h4>
+            <ul class="run-list">
+              <li>Lead capture</li><li>Instant response</li><li>Qualification</li><li>Follow-up automation</li><li>Scheduling</li><li>CRM routing</li>
+            </ul>
+            <a href="#system" class="text-link" data-solution="inbound">See where it fits in the system</a>
+          </article>
 
-        <article class="solution-card sl-reveal" data-delay="2">
-          <p class="solution-index mono">C · Alongside cold email</p>
-          <h3>Custom Revenue Systems</h3>
-          <p class="solution-for">For businesses that need custom infrastructure connecting sales, lead management, automation and reporting.</p>
-          <p class="solution-built mono">What we build</p>
-          <ul class="chip-list">
-            <li>CRM workflows</li><li>Dashboards</li><li>Integrations</li><li>Custom internal software</li><li>Lead routing</li><li>Reporting</li><li>Automation</li>
-          </ul>
-          <div class="solution-links">
-            <a href="#capabilities" class="text-link" data-solution="custom">See a system run, step by step <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
+          <article class="service">
+            <p class="label">Alongside cold email</p>
+            <h3>Custom Revenue Systems</h3>
+            <p class="service-for">For businesses that need custom infrastructure connecting sales, lead management, automation and reporting.</p>
+            <h4 class="service-built">What we build</h4>
+            <ul class="run-list">
+              <li>CRM workflows</li><li>Dashboards</li><li>Integrations</li><li>Custom internal software</li><li>Lead routing</li><li>Reporting</li><li>Automation</li>
+            </ul>
+            <a href="#capabilities" class="text-link" data-solution="custom">See a system run, step by step</a>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 4. PROOF: SYSTEMS WE'VE BUILT -->
-  <section class="section section--alt" id="work" aria-labelledby="workTitle">
+  <section class="section section--dusk" id="work" aria-labelledby="workTitle">
     <div class="container">
-      <div class="section-header sl-reveal">
-        <p class="section-eyebrow mono">Real work</p>
-        <h2 class="section-title" id="workTitle">The engine behind <span class="cyan">our own cold email.</span></h2>
-        <p class="section-sub">Live, and described as it is. ScaleLab's own outreach runs on the same infrastructure we build and operate for clients.</p>
-      </div>
-
-      <div class="work-grid">
-        <article class="work-card work-card--featured sl-reveal">
-          <p class="work-tag mono"><span class="status-dot" aria-hidden="true"></span>Built and operated in-house · Live</p>
+      <div class="work-layout">
+        <div class="work-intro">
+          <h2 class="section-title" id="workTitle">The engine behind our own cold email.</h2>
+          <p class="section-sub">Live, and described as it is. ScaleLab's own outreach runs on the same infrastructure we build and operate for clients.</p>
+        </div>
+        <article class="work sl-reveal">
+          <p class="label work-tag"><span class="status-dot" aria-hidden="true"></span>Built and operated in-house. Live.</p>
           <h3 class="work-title">ScaleLab's own cold email engine</h3>
           <p class="work-desc">The system behind every cold email ScaleLab sends. It takes a defined market through research, verification and enrichment, sends personalized multi-step emails from authenticated and monitored inboxes, detects and classifies every reply, books interested prospects, and ties each conversation back to the campaign and email that started it.</p>
-          <ul class="work-list">
+          <ul class="ruled-list work-list">
             <li>Dedicated sending domains with SPF, DKIM and DMARC</li>
             <li>Per-inbox daily limits; senders that land in spam or on a blocklist are pulled</li>
             <li>Prospect sourcing, verification and enrichment</li>
@@ -371,109 +353,86 @@
             <div><dt>Positive replies</dt><dd>0</dd></div>
           </dl>
           -->
-          <a href="#outbound" class="text-link">See the infrastructure, layer by layer <span aria-hidden="true">→</span></a>
+          <a href="#outbound" class="text-link">See the infrastructure, layer by layer</a>
         </article>
       </div>
 
-      <div class="inline-cta sl-reveal">
+      <div class="inline-cta">
         <div>
           <p class="inline-cta-title">Want cold email like this running for your business?</p>
           <p class="inline-cta-sub">We'll look at your market and offer, and what it would take to reach the right buyers.</p>
         </div>
-        <a href="https://calendar.app.google/PmFDr6adbhfcExeWA" target="_blank" rel="noopener" class="btn btn-primary" data-booking-cta="after_proof">Book a Strategy Call<span class="sr-only"> (opens Google Calendar in a new tab)</span></a>
+        <a href="https://calendar.app.google/PmFDr6adbhfcExeWA" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-booking-cta="after_proof">Book a Strategy Call<span class="sr-only"> (opens Google Calendar in a new tab)</span></a>
       </div>
     </div>
   </section>
 
   <!-- 5. COMMERCIAL MODEL -->
   <section class="section" id="model" aria-labelledby="modelTitle">
-    <div class="container model-layout">
-      <div class="sl-reveal">
-        <p class="section-eyebrow mono">Commercial model</p>
-        <h2 class="section-title" id="modelTitle">Built around <span class="cyan">measurable outcomes.</span></h2>
+    <div class="container">
+      <div class="section-header">
+        <p class="label">Commercial model</p>
+        <h2 class="section-title" id="modelTitle">Built around measurable outcomes.</h2>
         <p class="section-sub">ScaleLab engagements can combine implementation with performance-based pricing tied to clearly defined outcomes, such as qualified opportunities, meetings or other agreed results.</p>
       </div>
-      <ul class="model-points sl-reveal" data-delay="1">
-        <li><span class="model-num mono">01</span><div><h3>The outcome is defined first</h3><p>What counts as a qualified opportunity or meeting is agreed before anything launches.</p></div></li>
-        <li><span class="model-num mono">02</span><div><h3>Structure follows the system</h3><p>Some engagements are implementation-led, some include a performance component. Our staffing-agency program, for example, is paid on qualified employer meetings.</p></div></li>
-        <li><span class="model-num mono">03</span><div><h3>Terms agreed up front</h3><p>Scope and pricing are set after the strategy call, once we know what the system needs to do.</p></div></li>
+      <ul class="model-points sl-reveal">
+        <li><h3>The outcome is defined first</h3><p>What counts as a qualified opportunity or meeting is agreed before anything launches.</p></li>
+        <li><h3>Structure follows the system</h3><p>Some engagements are implementation-led, some include a performance component. Our staffing-agency program, for example, is paid on qualified employer meetings.</p></li>
+        <li><h3>Terms agreed up front</h3><p>Scope and pricing are set after the strategy call, once we know what the system needs to do.</p></li>
       </ul>
     </div>
   </section>
 
   <!-- 6. COLD EMAIL INFRASTRUCTURE -->
-  <section class="section section--deep" id="outbound" aria-labelledby="outboundTitle">
-    <div class="container outbound-layout">
-      <div class="outbound-intro sl-reveal">
-        <p class="section-eyebrow mono">Cold email infrastructure</p>
-        <h2 class="section-title" id="outboundTitle">Not a list and a send button. <span class="cyan">Nine connected layers.</span></h2>
+  <section class="section section--pale" id="outbound" aria-labelledby="outboundTitle">
+    <div class="container">
+      <div class="section-header">
+        <p class="label">Cold email infrastructure</p>
+        <h2 class="section-title" id="outboundTitle">Not a list and a send button. Nine connected layers.</h2>
         <p class="section-sub">Cold email fails when it starts with the email. Ours starts with the market and the sending infrastructure, and ends with a conversation you can trace back to the campaign that produced it. Every layer has its own controls.</p>
+      </div>
 
-        <div class="contrast-panel">
-          <div class="contrast-row contrast-row--old">
-            <p class="contrast-label mono">The usual approach</p>
-            <p class="contrast-steps"><span>Buy a list</span><span>Load a template</span><span>Send in bulk</span><span>Hope for replies</span></p>
-          </div>
-          <div class="contrast-row contrast-row--new">
-            <p class="contrast-label mono">The ScaleLab approach</p>
-            <p>Every prospect is researched, verified and personalized before anything is sent, from inboxes built and monitored for cold email. Every reply is classified and routed, and every conversation is attributed.</p>
-          </div>
+      <div class="contrast sl-reveal">
+        <div class="contrast-old">
+          <h3 class="label">The usual approach</h3>
+          <p class="contrast-steps"><span>Buy a list</span><span>Load a template</span><span>Send in bulk</span><span>Hope for replies</span></p>
+        </div>
+        <div class="contrast-new">
+          <h3 class="label">The ScaleLab approach</h3>
+          <p>Every prospect is researched, verified and personalized before anything is sent, from inboxes built and monitored for cold email. Every reply is classified and routed, and every conversation is attributed.</p>
         </div>
       </div>
 
-      <div class="layer-stack sl-reveal" data-delay="1" role="list" aria-label="The nine layers of ScaleLab cold email infrastructure">
-        <div class="layer-phase mono" aria-hidden="true">Intelligence</div>
-        <div class="layer" role="listitem">
-          <span class="layer-id mono">L01</span>
-          <div class="layer-body"><h3>Target market</h3><p>Define the ideal customer profile, geography, company characteristics and decision-makers.</p></div>
-          <span class="layer-out mono">Ideal customer profile</span>
-        </div>
-        <div class="layer" role="listitem">
-          <span class="layer-id mono">L02</span>
-          <div class="layer-body"><h3>Data + research</h3><p>Build and verify prospect data before any email goes out, so invalid addresses never reach a send.</p></div>
-          <span class="layer-out mono">Verified records</span>
-        </div>
-        <div class="layer" role="listitem">
-          <span class="layer-id mono">L03</span>
-          <div class="layer-body"><h3>Enrichment</h3><p>Add company, market, role and contextual information to each prospect.</p></div>
-          <span class="layer-out mono">Context per prospect</span>
-        </div>
-
-        <div class="layer-phase mono" aria-hidden="true">Engagement</div>
-        <div class="layer" role="listitem">
-          <span class="layer-id mono">L04</span>
-          <div class="layer-body"><h3>Personalization</h3><p>Write each email from what is actually known about the prospect, not a mail-merge field.</p></div>
-          <span class="layer-out mono">Prospect-specific copy</span>
-        </div>
-        <div class="layer" role="listitem">
-          <span class="layer-id mono">L05</span>
-          <div class="layer-body"><h3>Sending infrastructure</h3><p>Dedicated outbound domains and inboxes with SPF, DKIM and DMARC, per-inbox daily limits and sending windows. Senders that land in spam or on a blocklist are pulled. Your main domain is never used.</p></div>
-          <span class="layer-out mono">Protected sending</span>
-        </div>
-
-        <div class="layer-phase mono" aria-hidden="true">Conversion</div>
-        <div class="layer" role="listitem">
-          <span class="layer-id mono">L06</span>
-          <div class="layer-body"><h3>Reply detection</h3><p>Capture every response and classify it: interest, question, referral, not now, opt-out. Bounces and opt-outs are suppressed automatically.</p></div>
-          <span class="layer-out mono">Classified replies</span>
-        </div>
-        <div class="layer" role="listitem">
-          <span class="layer-id mono">L07</span>
-          <div class="layer-body"><h3>Qualification</h3><p>Separate genuine opportunities from irrelevant responses against agreed criteria.</p></div>
-          <span class="layer-out mono">Real opportunities</span>
-        </div>
-        <div class="layer" role="listitem">
-          <span class="layer-id mono">L08</span>
-          <div class="layer-body"><h3>Meeting</h3><p>Route qualified prospects to the right calendar while interest is high.</p></div>
-          <span class="layer-out mono">Booked meeting</span>
-        </div>
-
-        <div class="layer-phase mono" aria-hidden="true">Measurement</div>
-        <div class="layer layer--end" role="listitem">
-          <span class="layer-id mono">L09</span>
-          <div class="layer-body"><h3>Attribution</h3><p>Track which campaign, email and conversation produced each reply and meeting.</p></div>
-          <span class="layer-out mono">Campaign → meeting</span>
-        </div>
+      <div class="layers">
+        <section class="layer-group" data-temp="1" aria-labelledby="phase1">
+          <h3 class="layer-phase" id="phase1">Intelligence</h3>
+          <ul>
+            <li class="layer"><span class="layer-id">L01</span><h4>Target market</h4><p>Define the ideal customer profile, geography, company characteristics and decision-makers.</p><span class="layer-out">Ideal customer profile</span></li>
+            <li class="layer"><span class="layer-id">L02</span><h4>Data + research</h4><p>Build and verify prospect data before any email goes out, so invalid addresses never reach a send.</p><span class="layer-out">Verified records</span></li>
+            <li class="layer"><span class="layer-id">L03</span><h4>Enrichment</h4><p>Add company, market, role and contextual information to each prospect.</p><span class="layer-out">Context per prospect</span></li>
+          </ul>
+        </section>
+        <section class="layer-group" data-temp="2" aria-labelledby="phase2">
+          <h3 class="layer-phase" id="phase2">Engagement</h3>
+          <ul>
+            <li class="layer"><span class="layer-id">L04</span><h4>Personalization</h4><p>Write each email from what is actually known about the prospect, not a mail-merge field.</p><span class="layer-out">Prospect-specific copy</span></li>
+            <li class="layer"><span class="layer-id">L05</span><h4>Sending infrastructure</h4><p>Dedicated outbound domains and inboxes with SPF, DKIM and DMARC, per-inbox daily limits and sending windows. Senders that land in spam or on a blocklist are pulled. Your main domain is never used.</p><span class="layer-out">Protected sending</span></li>
+          </ul>
+        </section>
+        <section class="layer-group" data-temp="3" aria-labelledby="phase3">
+          <h3 class="layer-phase" id="phase3">Conversion</h3>
+          <ul>
+            <li class="layer"><span class="layer-id">L06</span><h4>Reply detection</h4><p>Capture every response and classify it: interest, question, referral, not now, opt-out. Bounces and opt-outs are suppressed automatically.</p><span class="layer-out">Classified replies</span></li>
+            <li class="layer"><span class="layer-id">L07</span><h4>Qualification</h4><p>Separate genuine opportunities from irrelevant responses against agreed criteria.</p><span class="layer-out">Real opportunities</span></li>
+            <li class="layer"><span class="layer-id">L08</span><h4>Meeting</h4><p>Route qualified prospects to the right calendar while interest is high.</p><span class="layer-out">Booked meeting</span></li>
+          </ul>
+        </section>
+        <section class="layer-group" data-temp="4" aria-labelledby="phase4">
+          <h3 class="layer-phase" id="phase4">Measurement</h3>
+          <ul>
+            <li class="layer"><span class="layer-id">L09</span><h4>Attribution</h4><p>Track which campaign, email and conversation produced each reply and meeting.</p><span class="layer-out">Campaign to meeting</span></li>
+          </ul>
+        </section>
         <p class="layer-note">Described at product level. Tooling and configuration are matched to each market and engagement.</p>
       </div>
     </div>
@@ -483,11 +442,8 @@
        Hidden until at least one creative has media; script.js reveals it. -->
   <section class="section" id="breakdowns" aria-labelledby="breakdownsTitle" hidden>
     <div class="container">
-      <div class="section-header section-header--split sl-reveal">
-        <div>
-          <p class="section-eyebrow mono">Breakdowns</p>
-          <h2 class="section-title" id="breakdownsTitle">See how the infrastructure <span class="cyan">is built.</span></h2>
-        </div>
+      <div class="section-header section-header--split">
+        <h2 class="section-title" id="breakdownsTitle">See how the infrastructure is built.</h2>
         <p class="section-sub">Short breakdowns of how ScaleLab builds, operates and monitors outbound acquisition systems.</p>
       </div>
       <div class="creative-grid" id="creativeGrid"></div>
@@ -496,29 +452,22 @@
 
   <!-- 7. DIFFERENTIATION -->
   <section class="section" id="approach" aria-labelledby="approachTitle">
-    <div class="container">
-      <div class="section-header sl-reveal">
-        <p class="section-eyebrow mono">How we're different</p>
-        <h2 class="section-title" id="approachTitle">We don't hand you <span class="cyan">another tool to manage.</span></h2>
-      </div>
-      <div class="diff-grid">
-        <div class="diff-item sl-reveal">
-          <svg class="diff-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20M6 16h12M6 24h16"/><circle cx="24" cy="16" r="3"/></svg>
+    <div class="container approach-layout">
+      <h2 class="section-title" id="approachTitle">We don't hand you another tool to manage.</h2>
+      <div class="diff-grid sl-reveal">
+        <div class="diff-item">
           <h3>Built around your workflow</h3>
           <p>The infrastructure adapts to how your business sells, instead of forcing your team into a generic tool.</p>
         </div>
-        <div class="diff-item sl-reveal" data-delay="1">
-          <svg class="diff-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M16 10v6l4 3"/></svg>
+        <div class="diff-item">
           <h3>Operated, not abandoned</h3>
           <p>Systems need monitoring and improvement after launch. We stay on them.</p>
         </div>
-        <div class="diff-item sl-reveal" data-delay="2">
-          <svg class="diff-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="16" r="3"/><circle cx="16" cy="16" r="3"/><circle cx="26" cy="16" r="3"/><path d="M9 16h4M19 16h4"/></svg>
+        <div class="diff-item">
           <h3>Connected end to end</h3>
           <p>Data, sending, replies, booking and tracking run as one system.</p>
         </div>
-        <div class="diff-item sl-reveal" data-delay="3">
-          <svg class="diff-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V6M6 26h20"/><path d="m10 20 5-5 4 3 7-8"/></svg>
+        <div class="diff-item">
           <h3>Measured by conversations</h3>
           <p>Designed around replies from the right people and the conversations they start, not send volume.</p>
         </div>
@@ -527,91 +476,86 @@
   </section>
 
   <!-- 8. WORKFLOW DEMONSTRATION -->
-  <section class="section section--deep" id="capabilities" aria-labelledby="capabilitiesTitle">
-    <div class="container demo-layout">
-      <div class="demo-intro sl-reveal">
-        <p class="section-eyebrow mono">Under the hood</p>
-        <h2 class="section-title" id="capabilitiesTitle">What it looks like <span class="cyan">while it runs.</span></h2>
+  <section class="section section--dusk" id="capabilities" aria-labelledby="capabilitiesTitle">
+    <div class="container">
+      <div class="section-header section-header--split">
+        <h2 class="section-title" id="capabilitiesTitle">What it looks like while it runs.</h2>
         <p class="section-sub">Two runs from start to finish: an outbound reply that becomes a booked meeting, and a web inquiry that reaches your team with its record and follow-up already in place.</p>
       </div>
 
-      <div class="terminal-wrap sl-reveal" data-delay="1">
-        <div class="terminal">
-          <div class="terminal-bar">
-            <span class="terminal-dot t-red" aria-hidden="true"></span>
-            <span class="terminal-dot t-yellow" aria-hidden="true"></span>
-            <span class="terminal-dot t-green" aria-hidden="true"></span>
-            <span class="terminal-title mono">Workflow demonstration</span>
-          </div>
-          <div class="terminal-body">
-            <p class="t-scenario mono">Demo 01 · Outbound reply to qualified meeting</p>
-            <div class="t-line"><span class="t-time mono">09:12:04</span><span class="t-tag t-tag--lead">Reply</span><span>Prospect replies to step 2 of a campaign asking how the service works</span></div>
-            <div class="t-line"><span class="t-time mono">09:12:05</span><span class="t-tag t-tag--agent">Class</span><span>Classified as interested, question attached</span></div>
-            <div class="t-line"><span class="t-time mono">09:14:30</span><span class="t-tag t-tag--agent">Qualify</span><span>Fits agreed market and role criteria, decision-maker confirmed</span></div>
-            <div class="t-line"><span class="t-time mono">09:31:12</span><span class="t-tag t-tag--success">Booked</span><span>Meeting booked and attributed to campaign, step and conversation</span></div>
-            <p class="t-scenario mono">Demo 02 · Inbound web inquiry</p>
-            <div class="t-line"><span class="t-time mono">18:47:10</span><span class="t-tag t-tag--lead">Form</span><span>Visitor submits a service-area and project inquiry</span></div>
-            <div class="t-line"><span class="t-time mono">18:47:11</span><span class="t-tag t-tag--agent">Flow</span><span>CRM record created, lead categorized and follow-up sequence started</span></div>
-            <div class="t-line t-cursor"><span class="t-time mono" id="liveTime">--:--:--</span><span class="t-tag t-tag--success">Next</span><span>Call queued for the team<span class="blink" aria-hidden="true">█</span></span></div>
-          </div>
-        </div>
-        <p class="terminal-caption mono">Demonstration only · fictional activity · no customer data</p>
+      <div class="runs sl-reveal">
+        <article class="run">
+          <h3>Outbound reply to qualified meeting</h3>
+          <ol>
+            <li><span class="run-time">09:12:04</span><span class="run-tag">Reply</span><span class="run-text">Prospect replies to step 2 of a campaign asking how the service works</span></li>
+            <li><span class="run-time">09:12:05</span><span class="run-tag">Class</span><span class="run-text">Classified as interested, question attached</span></li>
+            <li><span class="run-time">09:14:30</span><span class="run-tag">Qualify</span><span class="run-text">Fits agreed market and role criteria, decision-maker confirmed</span></li>
+            <li class="is-warm"><span class="run-time">09:31:12</span><span class="run-tag">Booked</span><span class="run-text">Meeting booked and attributed to campaign, step and conversation</span></li>
+          </ol>
+        </article>
+        <article class="run">
+          <h3>Inbound web inquiry</h3>
+          <ol>
+            <li><span class="run-time">18:47:10</span><span class="run-tag">Form</span><span class="run-text">Visitor submits a service-area and project inquiry</span></li>
+            <li><span class="run-time">18:47:11</span><span class="run-tag">Flow</span><span class="run-text">CRM record created, lead categorized and follow-up sequence started</span></li>
+            <li class="is-warm"><span class="run-time" id="liveTime">--:--:--</span><span class="run-tag">Next</span><span class="run-text">Call queued for the team</span></li>
+          </ol>
+        </article>
       </div>
+      <p class="runs-caption">Demonstration only. Fictional activity, no customer data.</p>
     </div>
   </section>
 
   <!-- 9. PROCESS -->
   <section class="section" id="process" aria-labelledby="processTitle">
     <div class="container">
-      <div class="section-header sl-reveal">
-        <p class="section-eyebrow mono">The process</p>
-        <h2 class="section-title" id="processTitle">Built around <span class="cyan">your acquisition problem.</span></h2>
+      <div class="section-header">
+        <h2 class="section-title" id="processTitle">Built around your acquisition problem.</h2>
       </div>
 
-      <ol class="steps">
-        <li class="step sl-reveal">
-          <span class="step-num mono">01</span>
+      <ol class="steps sl-reveal">
+        <li class="step">
+          <span class="step-num">01</span>
           <h3>Define the outcome</h3>
           <p>Agree on what a meaningful opportunity looks like for your business.</p>
         </li>
-        <li class="step sl-reveal" data-delay="1">
-          <span class="step-num mono">02</span>
+        <li class="step">
+          <span class="step-num">02</span>
           <h3>Map the bottleneck</h3>
           <p>Identify where acquisition or conversion is currently breaking down.</p>
         </li>
-        <li class="step sl-reveal" data-delay="2">
-          <span class="step-num mono">03</span>
+        <li class="step">
+          <span class="step-num">03</span>
           <h3>Build the system</h3>
           <p>Create the infrastructure needed to solve it, and nothing it doesn't need.</p>
         </li>
-        <li class="step sl-reveal" data-delay="3">
-          <span class="step-num mono">04</span>
+        <li class="step">
+          <span class="step-num">04</span>
           <h3>Launch</h3>
           <p>Test the full path, from first email to booked meeting, before sending at volume.</p>
         </li>
-        <li class="step sl-reveal" data-delay="3">
-          <span class="step-num mono">05</span>
+        <li class="step">
+          <span class="step-num">05</span>
           <h3>Optimize</h3>
           <p>Use real campaign and conversion behaviour to improve the system.</p>
         </li>
       </ol>
 
-      <div class="inline-cta sl-reveal">
+      <div class="inline-cta">
         <div>
           <p class="inline-cta-title">Step 01 starts on a strategy call.</p>
           <p class="inline-cta-sub">30 minutes on your market, your offer and what a cold email program would need.</p>
         </div>
-        <a href="https://calendar.app.google/PmFDr6adbhfcExeWA" target="_blank" rel="noopener" class="btn btn-primary" data-booking-cta="after_process">Book a Strategy Call<span class="sr-only"> (opens Google Calendar in a new tab)</span></a>
+        <a href="https://calendar.app.google/PmFDr6adbhfcExeWA" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-booking-cta="after_process">Book a Strategy Call<span class="sr-only"> (opens Google Calendar in a new tab)</span></a>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section" id="faq" aria-labelledby="faqTitle">
+  <section class="section section--pale" id="faq" aria-labelledby="faqTitle">
     <div class="container faq-layout">
-      <div class="faq-intro sl-reveal">
-        <p class="section-eyebrow mono">FAQ</p>
-        <h2 class="section-title" id="faqTitle">Straight <span class="cyan">answers.</span></h2>
+      <div class="faq-intro">
+        <h2 class="section-title" id="faqTitle">Straight answers.</h2>
         <p class="section-sub">Anything else, ask on the call.</p>
       </div>
       <div class="faq-list">
@@ -649,18 +593,13 @@
 
   <!-- 12. FINAL CTA -->
   <section class="final-cta" id="book" aria-labelledby="finalTitle">
-    <div class="final-cta-glow" aria-hidden="true"></div>
     <div class="container final-layout">
-      <div class="sl-reveal">
-        <p class="section-eyebrow mono">Next step</p>
-        <h2 class="final-title" id="finalTitle">See if cold email will work <span class="cyan">for your market.</span></h2>
+      <div>
+        <h2 class="final-title" id="finalTitle">See if cold email will work for your market.</h2>
         <p class="final-body">Answer a few questions about your offer and who you sell to, then pick a time. On the call we look at your market, your offer and what a cold email program would need to reach the right buyers.</p>
       </div>
-      <div class="final-actions sl-reveal" data-delay="1">
-        <a href="https://calendar.app.google/PmFDr6adbhfcExeWA" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-booking-cta="final_cta">
-          Book a Strategy Call<span class="sr-only"> (opens Google Calendar in a new tab)</span>
-          <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </a>
+      <div class="final-actions">
+        <a href="https://calendar.app.google/PmFDr6adbhfcExeWA" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-booking-cta="final_cta">Book a Strategy Call<span class="sr-only"> (opens Google Calendar in a new tab)</span></a>
         <ul class="final-meta">
           <li>Free 30-minute call</li>
           <li>A few questions, then pick a time</li>
@@ -674,23 +613,23 @@
   <section class="section section--contact" id="contact" aria-labelledby="contactTitle">
     <div class="container">
       <div class="contact-wrap">
-        <div class="contact-left sl-reveal">
-          <p class="section-eyebrow mono">Prefer to write first?</p>
-          <h2 class="section-title section-title--sm" id="contactTitle">Send us <span class="cyan">a message.</span></h2>
+        <div class="contact-left">
+          <p class="label">Prefer to write first?</p>
+          <h2 class="section-title section-title--sm" id="contactTitle">Send us a message.</h2>
           <p class="contact-desc">Tell us what you sell and who you want to reach. We reply within one business day.</p>
           <div class="contact-info">
             <a class="contact-info-item" href="mailto:deins@scalelabai.ca">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#00D4FF" stroke-width="1.5"/><polyline points="22,6 12,13 2,6" stroke="#00D4FF" stroke-width="1.5"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.5"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1.5"/></svg>
               <span>deins@scalelabai.ca</span>
             </a>
             <div class="contact-info-item">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="#00D4FF" stroke-width="1.5"/><circle cx="12" cy="9" r="2.5" stroke="#00D4FF" stroke-width="1.5"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
               <span>Canada · Remote-first</span>
             </div>
           </div>
         </div>
 
-        <form class="contact-form sl-reveal" data-delay="1" id="contactForm" action="https://scalelab-agent-production.up.railway.app/api/contact" method="POST">
+        <form class="contact-form" id="contactForm" action="https://scalelab-agent-production.up.railway.app/api/contact" method="POST">
           <div class="form-trap" aria-hidden="true"><label for="hp-contact">Leave this field empty</label><input type="text" id="hp-contact" name="_hp" tabindex="-1" autocomplete="off" /></div>
           <p class="form-note">Fields marked <span class="form-req" aria-hidden="true">*</span> are required.</p>
           <div class="form-row">
@@ -731,13 +670,13 @@
             <label for="message">What should we know?</label>
             <textarea id="message" name="message" rows="4" maxlength="2000"></textarea>
           </div>
-          <button type="submit" class="btn btn-ghost btn-full">Send Message</button>
+          <button type="submit" class="btn btn-ink btn-full">Send Message</button>
           <div class="form-success" id="formSuccess" role="status">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#00D4FF" stroke-width="1.5"/><path d="M9 12l2 2 4-4" stroke="#00D4FF" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
             Message received. We'll reply by email within one business day.
           </div>
           <div class="form-error" id="formError" role="alert">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#FF8A8A" stroke-width="1.5"/><path d="M12 8v5M12 16h.01" stroke="#FF8A8A" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
             Something went wrong. Please email us directly at deins@scalelabai.ca.
           </div>
         </form>
@@ -753,31 +692,14 @@
       <div class="footer-inner">
         <div class="footer-brand">
           <a href="#top" class="nav-logo" aria-label="ScaleLab AI, back to top">
-            <svg class="nav-logo-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-              <polygon points="28,4 52,17 52,39 28,52 4,39 4,17" stroke="#00D4FF" stroke-width="1.5" fill="none"/>
-              <polygon points="28,14 44,23 44,33 28,42 12,33 12,23" stroke="#00D4FF" stroke-width="1" fill="none" opacity="0.5"/>
-              <line x1="4"  y1="17" x2="12" y2="23" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-              <line x1="52" y1="17" x2="44" y2="23" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-              <line x1="4"  y1="39" x2="12" y2="33" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-              <line x1="52" y1="39" x2="44" y2="33" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-              <line x1="28" y1="4"  x2="28" y2="14" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-              <line x1="28" y1="52" x2="28" y2="42" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-              <circle cx="28" cy="28" r="4"   fill="#00D4FF" opacity="0.9"/>
-              <circle cx="28" cy="28" r="2"   fill="#ffffff"/>
-              <circle cx="28" cy="4"  r="2.5" fill="#00D4FF"/>
-              <circle cx="52" cy="17" r="2.5" fill="#00D4FF"/>
-              <circle cx="52" cy="39" r="2.5" fill="#00D4FF"/>
-              <circle cx="28" cy="52" r="2.5" fill="#00D4FF"/>
-              <circle cx="4"  cy="39" r="2.5" fill="#00D4FF"/>
-              <circle cx="4"  cy="17" r="2.5" fill="#00D4FF"/>
-            </svg>
-            <span class="nav-logo-text">ScaleLab <span class="cyan">AI</span></span>
+            <svg class="nav-logo-icon" aria-hidden="true"><use href="#mark"/></svg>
+            <span class="nav-logo-text">ScaleLab AI</span>
           </a>
           <p class="footer-tagline">Cold email infrastructure,<br/>built and operated.</p>
         </div>
         <div class="footer-links">
           <div class="footer-col">
-            <p class="footer-col-title mono">System</p>
+            <p class="label">System</p>
             <ul>
               <li><a href="#system">How it works</a></li>
               <li><a href="#solutions">Solutions</a></li>
@@ -787,13 +709,13 @@
             </ul>
           </div>
           <div class="footer-col">
-            <p class="footer-col-title mono">Programs</p>
+            <p class="label">Programs</p>
             <ul>
               <li><a href="/staffing/">Staffing agencies</a></li>
             </ul>
           </div>
           <div class="footer-col">
-            <p class="footer-col-title mono">Company</p>
+            <p class="label">Company</p>
             <ul>
               <li><a href="https://calendar.app.google/PmFDr6adbhfcExeWA" target="_blank" rel="noopener" data-booking-cta="footer">Book a Strategy Call<span class="sr-only"> (opens Google Calendar in a new tab)</span></a></li>
               <li><a href="#contact">Contact</a></li>
@@ -804,7 +726,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="mono">© <span id="currentYear">2026</span> ScaleLab AI · Canada · All rights reserved</p>
+        <p>© <span id="currentYear">2026</span> ScaleLab AI · Canada · All rights reserved</p>
         <div class="footer-socials">
           <a href="https://www.instagram.com/scalelab_ai/" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -827,7 +749,7 @@
   <dialog class="booking-dialog" id="bookingDialog" aria-labelledby="bookingTitle" data-step="qualify">
     <div class="booking-head">
       <div>
-        <p class="booking-kicker mono"><span data-booking-stepnum>Step 1 of 2</span> · Free 30-minute strategy call</p>
+        <p class="booking-kicker"><span data-booking-stepnum>Step 1 of 2</span> · Free 30-minute strategy call</p>
         <h2 class="booking-title" id="bookingTitle" tabindex="-1">A few questions first.</h2>
       </div>
       <button class="booking-close" type="button" data-booking-close aria-label="Close booking">

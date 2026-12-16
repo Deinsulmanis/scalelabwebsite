@@ -27,6 +27,14 @@
 
   // ── Styles ──────────────────────────────────────────────────────────────────
   const css = `
+    /* Colours match style.css: cold until it is a booking, which is warm. */
+    #sla-launcher, #sla-window {
+      --sla-ink: #0D1C2B; --sla-ink-2: #44566A; --sla-ink-3: #586A7B;
+      --sla-ice: #EDF2F5; --sla-line: #CBD6DD; --sla-field: #748797;
+      --sla-cold: #17648F; --sla-warm: #FFB84D; --sla-light: #EEF4F7;
+      font-family: 'Mona Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
     #sla-launcher {
       position: fixed;
       bottom: 24px;
@@ -36,67 +44,62 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 12px;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
     /* ── Tooltip ── */
     #sla-tooltip {
-      background: #020D18;
-      color: #e8f4f8;
-      font-size: 13px;
-      padding: 8px 14px;
-      border-radius: 20px;
-      border: 1px solid rgba(0,212,255,0.25);
-      white-space: nowrap;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-      animation: sla-fade-in 0.3s ease;
-      cursor: pointer;
       display: none;
+      padding: 10px 16px;
+      border-radius: 4px;
+      background: #FFFFFF;
+      color: var(--sla-ink);
+      font-size: 15px;
+      white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(13,28,43,0.08), 0 16px 32px -8px rgba(13,28,43,0.28);
+      animation: sla-fade-in 0.2s ease-out;
+      cursor: pointer;
     }
 
-    /* ── Bubble button ── */
+    /* ── Launcher button ── */
     #sla-bubble {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: #00D4FF;
-      border: none;
-      cursor: pointer;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 24px rgba(0,212,255,0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
       flex-shrink: 0;
+      width: 58px;
+      height: 58px;
+      border: 1px solid rgba(238,244,247,0.35);
+      border-radius: 50%;
+      background: var(--sla-ink);
+      color: var(--sla-light);
+      cursor: pointer;
+      box-shadow: 0 12px 28px -8px rgba(13,28,43,0.5);
+      transition: background-color 0.2s;
     }
-    #sla-bubble:hover {
-      transform: scale(1.08);
-      box-shadow: 0 6px 28px rgba(0,212,255,0.6);
-    }
-    #sla-bubble svg { width: 26px; height: 26px; fill: #020D18; transition: opacity 0.2s; }
+    #sla-bubble:hover { background: #1D3349; }
+    #sla-bubble:focus-visible { outline: 2px solid var(--sla-cold); outline-offset: 3px; }
+    #sla-bubble svg { width: 28px; height: 28px; transition: opacity 0.2s; }
     #sla-bubble .sla-icon-chat  { opacity: 1; position: absolute; }
-    #sla-bubble .sla-icon-close { opacity: 0; position: absolute; }
+    #sla-bubble .sla-icon-close { opacity: 0; position: absolute; fill: currentColor; }
     #sla-launcher.sla-open #sla-bubble .sla-icon-chat  { opacity: 0; }
     #sla-launcher.sla-open #sla-bubble .sla-icon-close { opacity: 1; }
 
     /* ── Unread badge ── */
     #sla-badge {
       position: absolute;
-      top: -2px;
-      right: -2px;
-      width: 18px;
-      height: 18px;
-      background: #ff4d6d;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      font-size: 10px;
-      font-weight: 700;
-      color: #fff;
+      top: -3px;
+      right: -3px;
       display: none;
       align-items: center;
       justify-content: center;
-      font-family: 'Segoe UI', sans-serif;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--sla-warm);
+      color: var(--sla-ink);
+      font-size: 13px;
+      font-weight: 600;
     }
     #sla-badge.sla-visible { display: flex; }
 
@@ -106,243 +109,158 @@
       bottom: 98px;
       right: 24px;
       z-index: 2147483645;
-      width: 360px;
-      height: 520px;
-      background: #020D18;
-      border: 1px solid rgba(0,212,255,0.18);
-      border-radius: 16px;
       display: flex;
       flex-direction: column;
+      width: 384px;
+      height: min(560px, calc(100vh - 122px));
       overflow: hidden;
-      box-shadow: 0 16px 48px rgba(0,0,0,0.55);
-      transform: translateY(16px) scale(0.97);
+      border-radius: 4px;
+      background: #FFFFFF;
+      color: var(--sla-ink);
+      box-shadow: 0 0 0 1px rgba(13,28,43,0.08), 0 32px 72px -16px rgba(13,28,43,0.45);
+      transform: translateY(12px);
       opacity: 0;
       pointer-events: none;
       visibility: hidden;
-      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s ease, visibility 0s linear 0.25s;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      transition: transform 0.2s cubic-bezier(0.2,0,0,1), opacity 0.2s ease-out, visibility 0s linear 0.2s;
     }
     #sla-window.sla-visible {
-      transform: translateY(0) scale(1);
+      transform: none;
       opacity: 1;
       pointer-events: all;
       visibility: visible;
-      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s ease, visibility 0s;
+      transition: transform 0.2s cubic-bezier(0.2,0,0,1), opacity 0.2s ease-out, visibility 0s;
     }
 
     /* ── Header ── */
     #sla-header {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      flex-shrink: 0;
       padding: 14px 16px;
-      background: #071a2e;
-      border-bottom: 1px solid rgba(0,212,255,0.15);
-      flex-shrink: 0;
+      background: var(--sla-ink);
+      color: var(--sla-light);
     }
-    #sla-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: rgba(0,212,255,0.12);
-      border: 1px solid rgba(0,212,255,0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    #sla-avatar svg { width: 22px; height: 22px; }
+    #sla-avatar { flex-shrink: 0; }
+    #sla-avatar svg { display: block; width: 30px; height: 30px; }
     #sla-header-text { flex: 1; min-width: 0; }
-    #sla-header-text strong {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #00D4FF;
-      letter-spacing: 0.02em;
-    }
-    #sla-header-text span {
-      font-size: 11px;
-      color: #7da8be;
-    }
+    #sla-header-text strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+    #sla-header-text span { font-size: 14px; color: #B2C4D1; }
+    #sla-status-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: #7FD6A2; }
     #sla-book {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       min-height: 44px;
-      padding: 0 14px;
-      border-radius: 8px;
-      background: #00D4FF;
-      color: #020D18;
-      font-size: 13px;
+      padding: 0 16px;
+      border-radius: 4px;
+      background: var(--sla-warm);
+      color: var(--sla-ink);
+      font-size: 15px;
       font-weight: 600;
       text-decoration: none;
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: background 0.2s;
+      transition: background-color 0.2s;
     }
-    #sla-book:hover { background: #4ADFFF; }
-    #sla-book:focus-visible { outline: 2px solid #e8f4f8; outline-offset: 2px; }
-    #sla-status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 6px #22c55e;
-      flex-shrink: 0;
-      animation: sla-pulse 2s infinite;
-    }
+    #sla-book:hover { background: #FFA829; }
+    #sla-book:focus-visible { outline: 2px solid var(--sla-light); outline-offset: 2px; }
 
     /* ── Messages ── */
     #sla-messages {
       flex: 1;
-      overflow-y: auto;
-      padding: 16px 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      scroll-behavior: smooth;
+      padding: 20px 16px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--sla-line) transparent;
     }
-    #sla-messages::-webkit-scrollbar { width: 4px; }
-    #sla-messages::-webkit-scrollbar-track { background: transparent; }
-    #sla-messages::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.2); border-radius: 2px; }
-
-    .sla-msg {
-      display: flex;
-      gap: 8px;
-      max-width: 88%;
-      animation: sla-fade-up 0.22s ease;
-    }
+    .sla-msg { max-width: 86%; animation: sla-fade-in 0.2s ease-out; }
     .sla-msg.sla-bot  { align-self: flex-start; }
-    .sla-msg.sla-user { align-self: flex-end; flex-direction: row-reverse; }
-
+    .sla-msg.sla-user { align-self: flex-end; }
+    /* "AI" / "You": read by screen readers; position and colour show it on screen. */
     .sla-av {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      font-weight: 700;
-      flex-shrink: 0;
+      position: absolute; width: 1px; height: 1px; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
     }
-    .sla-msg.sla-bot .sla-av {
-      background: rgba(0,212,255,0.1);
-      border: 1px solid rgba(0,212,255,0.2);
-      color: #00D4FF;
-    }
-    .sla-msg.sla-user .sla-av {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: #7da8be;
-    }
-
-    .sla-bubble {
-      padding: 9px 13px;
-      border-radius: 12px;
-      font-size: 13px;
-      line-height: 1.5;
-      word-break: break-word;
-    }
-    .sla-msg.sla-bot .sla-bubble {
-      background: #0d2440;
-      border: 1px solid rgba(0,212,255,0.15);
-      border-top-left-radius: 3px;
-      color: #e8f4f8;
-    }
-    .sla-msg.sla-user .sla-bubble {
-      background: #00D4FF;
-      color: #020D18;
-      font-weight: 500;
-      border-top-right-radius: 3px;
-    }
+    .sla-bubble { padding: 11px 14px; border-radius: 4px; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+    .sla-msg.sla-bot .sla-bubble { background: var(--sla-ice); }
+    .sla-msg.sla-user .sla-bubble { background: var(--sla-ink); color: var(--sla-light); }
 
     /* ── Typing indicator ── */
-    .sla-typing { display: flex; align-items: center; gap: 4px; padding: 10px 13px; }
+    .sla-typing { display: flex; align-items: center; gap: 5px; min-height: 22px; }
     .sla-typing span {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: #00D4FF; opacity: 0.4;
-      animation: sla-bounce 1.2s infinite ease-in-out;
-      display: block;
+      display: block; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--sla-cold); opacity: 0.3;
+      animation: sla-type 1.2s infinite ease-in-out;
     }
     .sla-typing span:nth-child(2) { animation-delay: 0.15s; }
     .sla-typing span:nth-child(3) { animation-delay: 0.30s; }
 
     /* ── Input ── */
-    #sla-input-area {
-      padding: 10px 12px 14px;
-      background: #071a2e;
-      border-top: 1px solid rgba(0,212,255,0.12);
-      flex-shrink: 0;
-    }
+    #sla-input-area { flex-shrink: 0; padding: 12px 16px; border-top: 1px solid var(--sla-line); }
     #sla-input-row { display: flex; gap: 8px; align-items: flex-end; }
     #sla-input {
       flex: 1;
-      background: #0d2440;
-      border: 1px solid rgba(0,212,255,0.18);
-      border-radius: 8px;
-      color: #e8f4f8;
-      font-size: 13px;
-      font-family: inherit;
-      padding: 9px 12px;
-      resize: none;
+      min-width: 0;
       min-height: 48px;
       max-height: 100px;
+      padding: 11px 12px;
+      border: 1px solid var(--sla-field);
+      border-radius: 4px;
+      background: #FFFFFF;
+      color: var(--sla-ink);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.5;
+      resize: none;
       outline: none;
-      transition: border-color 0.2s;
-      line-height: 1.4;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    #sla-input::placeholder { color: #4a7a96; }
-    #sla-input:focus { border-color: #00D4FF; }
-
+    #sla-input::placeholder { color: var(--sla-ink-3); opacity: 1; }
+    #sla-input:focus { border-color: var(--sla-cold); box-shadow: 0 0 0 3px rgba(23,100,143,0.24); }
     #sla-send {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
-      background: #00D4FF;
-      border: none;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: background 0.2s, transform 0.1s;
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 4px;
+      background: var(--sla-ink);
+      color: var(--sla-light);
+      cursor: pointer;
+      transition: background-color 0.2s;
     }
-    #sla-send:hover:not(:disabled) { background: #00a8cc; }
-    #sla-send:active:not(:disabled) { transform: scale(0.93); }
-    #sla-send:disabled { opacity: 0.38; cursor: not-allowed; }
-    #sla-send svg { width: 15px; height: 15px; fill: #020D18; }
-
-    #sla-footer {
-      text-align: center;
-      font-size: 10px;
-      color: #3a6070;
-      margin-top: 8px;
-      letter-spacing: 0.02em;
-    }
-    #sla-footer a { color: #5f91a8; text-underline-offset: 2px; }
+    #sla-send:hover:not(:disabled) { background: #1D3349; }
+    #sla-send:focus-visible { outline: 2px solid var(--sla-cold); outline-offset: 2px; }
+    #sla-send:disabled { opacity: 0.45; cursor: not-allowed; }
+    #sla-send svg { width: 18px; height: 18px; fill: currentColor; }
+    #sla-footer { margin-top: 8px; font-size: 14px; color: var(--sla-ink-3); }
+    #sla-footer a { color: var(--sla-ink-2); text-decoration: underline; text-underline-offset: 3px; }
 
     /* ── Animations ── */
     @keyframes sla-fade-in {
       from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
+      to   { opacity: 1; transform: none; }
     }
-    @keyframes sla-fade-up {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
+    @keyframes sla-type {
+      0%, 80%, 100% { opacity: 0.3; }
+      40%           { opacity: 1; }
     }
-    @keyframes sla-pulse {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.45; }
-    }
-    @keyframes sla-bounce {
-      0%, 80%, 100% { transform: translateY(0);   opacity: 0.4; }
-      40%            { transform: translateY(-5px); opacity: 1;   }
+    @media (prefers-reduced-motion: reduce) {
+      #sla-window, #sla-window.sla-visible { transition: none; }
+      #sla-tooltip, .sla-msg, .sla-typing span { animation: none; }
     }
 
     /* ── Mobile ── */
-    /* The window sits above the launcher so the close bubble never covers the send button. */
-    @media (max-width: 420px) {
+    /* The window sits above the launcher so the close button never covers the send button. */
+    @media (max-width: 460px) {
       #sla-window {
         right: 8px; left: 8px; bottom: 86px;
         width: auto; height: calc(100vh - 160px); max-height: 560px;
@@ -357,46 +275,13 @@
   document.head.appendChild(style);
 
   // ── Build DOM ───────────────────────────────────────────────────────────────
-  // ScaleLab hex mark — same icon used across scalelabai.ca
-  const HEX_LOGO = `
-    <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="28,4 52,17 52,39 28,52 4,39 4,17" stroke="#00D4FF" stroke-width="1.5" fill="none"/>
-      <polygon points="28,14 44,23 44,33 28,42 12,33 12,23" stroke="#00D4FF" stroke-width="1" fill="none" opacity="0.5"/>
-      <line x1="4"  y1="17" x2="12" y2="23" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-      <line x1="52" y1="17" x2="44" y2="23" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-      <line x1="4"  y1="39" x2="12" y2="33" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-      <line x1="52" y1="39" x2="44" y2="33" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-      <line x1="28" y1="4"  x2="28" y2="14" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-      <line x1="28" y1="52" x2="28" y2="42" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
-      <circle cx="28" cy="28" r="4"   fill="#00D4FF" opacity="0.9"/>
-      <circle cx="28" cy="28" r="2"   fill="#ffffff"/>
-      <circle cx="28" cy="4"  r="2.5" fill="#00D4FF"/>
-      <circle cx="52" cy="17" r="2.5" fill="#00D4FF"/>
-      <circle cx="52" cy="39" r="2.5" fill="#00D4FF"/>
-      <circle cx="28" cy="52" r="2.5" fill="#00D4FF"/>
-      <circle cx="4"  cy="39" r="2.5" fill="#00D4FF"/>
-      <circle cx="4"  cy="17" r="2.5" fill="#00D4FF"/>
-    </svg>`;
-
-  // Dark variant for the launcher bubble (solid cyan background needs dark contrast)
-  const HEX_LOGO_DARK = `
-    <svg class="sla-icon-chat" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="28,4 52,17 52,39 28,52 4,39 4,17" stroke="#020D18" stroke-width="2" fill="none"/>
-      <polygon points="28,14 44,23 44,33 28,42 12,33 12,23" stroke="#020D18" stroke-width="1.4" fill="none" opacity="0.6"/>
-      <line x1="4"  y1="17" x2="12" y2="23" stroke="#020D18" stroke-width="1.4" opacity="0.7"/>
-      <line x1="52" y1="17" x2="44" y2="23" stroke="#020D18" stroke-width="1.4" opacity="0.7"/>
-      <line x1="4"  y1="39" x2="12" y2="33" stroke="#020D18" stroke-width="1.4" opacity="0.7"/>
-      <line x1="52" y1="39" x2="44" y2="33" stroke="#020D18" stroke-width="1.4" opacity="0.7"/>
-      <line x1="28" y1="4"  x2="28" y2="14" stroke="#020D18" stroke-width="1.4" opacity="0.7"/>
-      <line x1="28" y1="52" x2="28" y2="42" stroke="#020D18" stroke-width="1.4" opacity="0.7"/>
-      <circle cx="28" cy="28" r="4.5" fill="#020D18"/>
-      <circle cx="28" cy="28" r="2"   fill="#00D4FF"/>
-      <circle cx="28" cy="4"  r="3" fill="#020D18"/>
-      <circle cx="52" cy="17" r="3" fill="#020D18"/>
-      <circle cx="52" cy="39" r="3" fill="#020D18"/>
-      <circle cx="28" cy="52" r="3" fill="#020D18"/>
-      <circle cx="4"  cy="39" r="3" fill="#020D18"/>
-      <circle cx="4"  cy="17" r="3" fill="#020D18"/>
+  // ScaleLab mark, same drawing as the site's #mark symbol. Lines take the text colour.
+  const mark = (className = "") => `
+    <svg class="${className}" viewBox="0 0 56 56" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M28 4l24 13v22L28 52 4 39V17z" stroke-width="2"/>
+      <path d="M28 14l16 9v10l-16 9-16-9V23zM4 17l8 6M52 17l-8 6M4 39l8-6M52 39l-8-6M28 4v10M28 52V42" stroke-width="1.25"/>
+      <g fill="currentColor" stroke="none"><circle cx="28" cy="4" r="3"/><circle cx="52" cy="17" r="3"/><circle cx="52" cy="39" r="3"/><circle cx="28" cy="52" r="3"/><circle cx="4" cy="39" r="3"/><circle cx="4" cy="17" r="3"/></g>
+      <circle cx="28" cy="28" r="5" fill="#FFB84D" stroke="none"/>
     </svg>`;
 
   // Chat window
@@ -408,7 +293,7 @@
   win.setAttribute("aria-hidden", "true");
   win.innerHTML = `
     <div id="sla-header">
-      <div id="sla-avatar">${HEX_LOGO}</div>
+      <div id="sla-avatar">${mark()}</div>
       <div id="sla-header-text">
         <strong>ScaleLab AI</strong>
         <span>Website assistant</span>
@@ -434,7 +319,7 @@
   launcher.innerHTML = `
     <div id="sla-tooltip" aria-hidden="true">Questions? Ask ScaleLab.</div>
     <button id="sla-bubble" aria-label="Open chat" aria-expanded="false" aria-controls="sla-window">
-      ${HEX_LOGO_DARK}
+      ${mark("sla-icon-chat")}
       <svg class="sla-icon-close" viewBox="0 0 24 24">
         <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
       </svg>
@@ -484,8 +369,7 @@
 
   function setConnectionState(online) {
     const dot = document.getElementById("sla-status-dot");
-    dot.style.background = online ? "#22c55e" : "#f59e0b";
-    dot.style.boxShadow = online ? "0 0 6px #22c55e" : "0 0 6px #f59e0b";
+    dot.style.background = online ? "#7FD6A2" : "#FFB84D";
     dot.setAttribute("aria-label", online ? "Assistant online" : "Assistant unavailable");
   }
 
