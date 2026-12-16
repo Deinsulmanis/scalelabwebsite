@@ -27,11 +27,12 @@
 
   // ── Styles ──────────────────────────────────────────────────────────────────
   const css = `
-    /* Colours match style.css: cold until it is a booking, which is warm. */
+    /* Colours match style.css: navy and slate, with cyan for actions. */
     #sla-launcher, #sla-window {
-      --sla-ink: #0D1C2B; --sla-ink-2: #44566A; --sla-ink-3: #586A7B;
-      --sla-ice: #EDF2F5; --sla-line: #CBD6DD; --sla-field: #748797;
-      --sla-cold: #17648F; --sla-warm: #FFB84D; --sla-light: #EEF4F7;
+      --sla-bg: #020D18; --sla-bar: #0A1628; --sla-card: #0D1E35;
+      --sla-text: #F2F5F8; --sla-text-2: #94A3B8; --sla-text-3: #8494AB;
+      --sla-line: rgba(0,212,255,0.24); --sla-field: #64748B;
+      --sla-cyan: #00D4FF; --sla-cyan-hover: #4ADFFF; --sla-on-cyan: #020D18;
       font-family: 'Mona Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
       line-height: 1.5;
     }
@@ -51,11 +52,11 @@
       display: none;
       padding: 10px 16px;
       border-radius: 4px;
-      background: #FFFFFF;
-      color: var(--sla-ink);
+      background: var(--sla-card);
+      color: var(--sla-text);
       font-size: 15px;
       white-space: nowrap;
-      box-shadow: 0 1px 2px rgba(13,28,43,0.08), 0 16px 32px -8px rgba(13,28,43,0.28);
+      box-shadow: 0 0 0 1px var(--sla-line), 0 12px 28px rgba(0,0,0,0.45);
       animation: sla-fade-in 0.2s ease-out;
       cursor: pointer;
     }
@@ -69,16 +70,16 @@
       flex-shrink: 0;
       width: 58px;
       height: 58px;
-      border: 1px solid rgba(238,244,247,0.35);
+      border: 0;
       border-radius: 50%;
-      background: var(--sla-ink);
-      color: var(--sla-light);
+      background: var(--sla-cyan);
+      color: var(--sla-on-cyan);
       cursor: pointer;
-      box-shadow: 0 12px 28px -8px rgba(13,28,43,0.5);
+      box-shadow: 0 0 0 3px var(--sla-bg), 0 4px 24px rgba(0,212,255,0.35);  /* the ring keeps it visible over cyan blocks */
       transition: background-color 0.2s;
     }
-    #sla-bubble:hover { background: #1D3349; }
-    #sla-bubble:focus-visible { outline: 2px solid var(--sla-cold); outline-offset: 3px; }
+    #sla-bubble:hover { background: var(--sla-cyan-hover); }
+    #sla-bubble:focus-visible { outline: 2px solid var(--sla-text); outline-offset: 3px; }
     #sla-bubble svg { width: 28px; height: 28px; transition: opacity 0.2s; }
     #sla-bubble .sla-icon-chat  { opacity: 1; position: absolute; }
     #sla-bubble .sla-icon-close { opacity: 0; position: absolute; fill: currentColor; }
@@ -96,8 +97,8 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: var(--sla-warm);
-      color: var(--sla-ink);
+      background: var(--sla-text);
+      color: var(--sla-on-cyan);
       font-size: 13px;
       font-weight: 600;
     }
@@ -115,9 +116,10 @@
       height: min(560px, calc(100vh - 122px));
       overflow: hidden;
       border-radius: 4px;
-      background: #FFFFFF;
-      color: var(--sla-ink);
-      box-shadow: 0 0 0 1px rgba(13,28,43,0.08), 0 32px 72px -16px rgba(13,28,43,0.45);
+      background: var(--sla-bg);
+      color: var(--sla-text);
+      color-scheme: dark;
+      box-shadow: 0 0 0 1px var(--sla-line), 0 24px 64px rgba(0,0,0,0.6);
       transform: translateY(12px);
       opacity: 0;
       pointer-events: none;
@@ -139,15 +141,15 @@
       gap: 12px;
       flex-shrink: 0;
       padding: 14px 16px;
-      background: var(--sla-ink);
-      color: var(--sla-light);
+      background: var(--sla-bar);
+      border-bottom: 1px solid var(--sla-line);
     }
-    #sla-avatar { flex-shrink: 0; }
+    #sla-avatar { flex-shrink: 0; color: var(--sla-cyan); }
     #sla-avatar svg { display: block; width: 30px; height: 30px; }
     #sla-header-text { flex: 1; min-width: 0; }
     #sla-header-text strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
-    #sla-header-text span { font-size: 14px; color: #B2C4D1; }
-    #sla-status-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: #7FD6A2; }
+    #sla-header-text span { font-size: 14px; color: var(--sla-text-2); }
+    #sla-status-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; }
     #sla-book {
       display: inline-flex;
       align-items: center;
@@ -156,16 +158,16 @@
       min-height: 44px;
       padding: 0 16px;
       border-radius: 4px;
-      background: var(--sla-warm);
-      color: var(--sla-ink);
+      background: var(--sla-cyan);
+      color: var(--sla-on-cyan);
       font-size: 15px;
       font-weight: 600;
       text-decoration: none;
       white-space: nowrap;
       transition: background-color 0.2s;
     }
-    #sla-book:hover { background: #FFA829; }
-    #sla-book:focus-visible { outline: 2px solid var(--sla-light); outline-offset: 2px; }
+    #sla-book:hover { background: var(--sla-cyan-hover); }
+    #sla-book:focus-visible { outline: 2px solid var(--sla-text); outline-offset: 2px; }
 
     /* ── Messages ── */
     #sla-messages {
@@ -188,21 +190,21 @@
       overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
     }
     .sla-bubble { padding: 11px 14px; border-radius: 4px; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
-    .sla-msg.sla-bot .sla-bubble { background: var(--sla-ice); }
-    .sla-msg.sla-user .sla-bubble { background: var(--sla-ink); color: var(--sla-light); }
+    .sla-msg.sla-bot .sla-bubble { background: var(--sla-card); }
+    .sla-msg.sla-user .sla-bubble { background: var(--sla-cyan); color: var(--sla-on-cyan); }
 
     /* ── Typing indicator ── */
     .sla-typing { display: flex; align-items: center; gap: 5px; min-height: 22px; }
     .sla-typing span {
       display: block; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--sla-cold); opacity: 0.3;
+      background: var(--sla-cyan); opacity: 0.3;
       animation: sla-type 1.2s infinite ease-in-out;
     }
     .sla-typing span:nth-child(2) { animation-delay: 0.15s; }
     .sla-typing span:nth-child(3) { animation-delay: 0.30s; }
 
     /* ── Input ── */
-    #sla-input-area { flex-shrink: 0; padding: 12px 16px; border-top: 1px solid var(--sla-line); }
+    #sla-input-area { flex-shrink: 0; padding: 12px 16px; background: var(--sla-bar); border-top: 1px solid var(--sla-line); }
     #sla-input-row { display: flex; gap: 8px; align-items: flex-end; }
     #sla-input {
       flex: 1;
@@ -212,8 +214,8 @@
       padding: 11px 12px;
       border: 1px solid var(--sla-field);
       border-radius: 4px;
-      background: #FFFFFF;
-      color: var(--sla-ink);
+      background: var(--sla-card);
+      color: var(--sla-text);
       font-family: inherit;
       font-size: 16px;
       line-height: 1.5;
@@ -221,8 +223,8 @@
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    #sla-input::placeholder { color: var(--sla-ink-3); opacity: 1; }
-    #sla-input:focus { border-color: var(--sla-cold); box-shadow: 0 0 0 3px rgba(23,100,143,0.24); }
+    #sla-input::placeholder { color: var(--sla-text-3); opacity: 1; }
+    #sla-input:focus { border-color: var(--sla-cyan); box-shadow: 0 0 0 3px rgba(0,212,255,0.2); }
     #sla-send {
       display: flex;
       align-items: center;
@@ -232,17 +234,17 @@
       height: 48px;
       border: none;
       border-radius: 4px;
-      background: var(--sla-ink);
-      color: var(--sla-light);
+      background: var(--sla-cyan);
+      color: var(--sla-on-cyan);
       cursor: pointer;
       transition: background-color 0.2s;
     }
-    #sla-send:hover:not(:disabled) { background: #1D3349; }
-    #sla-send:focus-visible { outline: 2px solid var(--sla-cold); outline-offset: 2px; }
+    #sla-send:hover:not(:disabled) { background: var(--sla-cyan-hover); }
+    #sla-send:focus-visible { outline: 2px solid var(--sla-text); outline-offset: 2px; }
     #sla-send:disabled { opacity: 0.45; cursor: not-allowed; }
     #sla-send svg { width: 18px; height: 18px; fill: currentColor; }
-    #sla-footer { margin-top: 8px; font-size: 14px; color: var(--sla-ink-3); }
-    #sla-footer a { color: var(--sla-ink-2); text-decoration: underline; text-underline-offset: 3px; }
+    #sla-footer { margin-top: 8px; font-size: 14px; color: var(--sla-text-3); }
+    #sla-footer a { color: var(--sla-text-2); text-decoration: underline; text-underline-offset: 3px; }
 
     /* ── Animations ── */
     @keyframes sla-fade-in {
@@ -281,7 +283,7 @@
       <path d="M28 4l24 13v22L28 52 4 39V17z" stroke-width="2"/>
       <path d="M28 14l16 9v10l-16 9-16-9V23zM4 17l8 6M52 17l-8 6M4 39l8-6M52 39l-8-6M28 4v10M28 52V42" stroke-width="1.25"/>
       <g fill="currentColor" stroke="none"><circle cx="28" cy="4" r="3"/><circle cx="52" cy="17" r="3"/><circle cx="52" cy="39" r="3"/><circle cx="28" cy="52" r="3"/><circle cx="4" cy="39" r="3"/><circle cx="4" cy="17" r="3"/></g>
-      <circle cx="28" cy="28" r="5" fill="#FFB84D" stroke="none"/>
+      <circle cx="28" cy="28" r="5" fill="currentColor" stroke="none"/>
     </svg>`;
 
   // Chat window
@@ -369,7 +371,7 @@
 
   function setConnectionState(online) {
     const dot = document.getElementById("sla-status-dot");
-    dot.style.background = online ? "#7FD6A2" : "#FFB84D";
+    dot.style.background = online ? "#4ADE80" : "#F59E0B";
     dot.setAttribute("aria-label", online ? "Assistant online" : "Assistant unavailable");
   }
 

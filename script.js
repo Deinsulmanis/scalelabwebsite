@@ -366,7 +366,7 @@ const CREATIVE_DIAGRAMS = {
   system: `<svg class="creative-diagram" viewBox="0 0 320 180" fill="none" aria-hidden="true">
       <path d="M40 80h240" stroke="currentColor" stroke-opacity="0.5"/>
       <path d="M40 92c0 50 240 50 240 0" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3 4"/>
-      <g stroke="currentColor" fill="#FFFFFF"><circle cx="40" cy="80" r="10"/><circle cx="100" cy="80" r="10"/><circle cx="160" cy="80" r="10"/><circle cx="220" cy="80" r="10"/><circle cx="280" cy="80" r="10"/></g>
+      <g stroke="currentColor" fill="#0D1E35"><circle cx="40" cy="80" r="10"/><circle cx="100" cy="80" r="10"/><circle cx="160" cy="80" r="10"/><circle cx="220" cy="80" r="10"/><circle cx="280" cy="80" r="10"/></g>
       <g fill="currentColor"><circle cx="40" cy="80" r="4"/><circle cx="100" cy="80" r="4"/><circle cx="160" cy="80" r="4"/><circle cx="220" cy="80" r="4"/><circle cx="280" cy="80" r="4"/></g>
       <g fill="currentColor" fill-opacity="0.3"><rect x="24" y="44" width="32" height="6" rx="3"/><rect x="84" y="44" width="32" height="6" rx="3"/><rect x="144" y="44" width="32" height="6" rx="3"/><rect x="204" y="44" width="32" height="6" rx="3"/><rect x="264" y="44" width="32" height="6" rx="3"/></g>
     </svg>`,
