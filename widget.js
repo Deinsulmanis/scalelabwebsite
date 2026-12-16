@@ -144,8 +144,12 @@
       background: var(--sla-bar);
       border-bottom: 1px solid var(--sla-line);
     }
-    #sla-avatar { flex-shrink: 0; color: var(--sla-cyan); }
-    #sla-avatar svg { display: block; width: 30px; height: 30px; }
+    #sla-avatar {
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 9px;
+      background: rgba(0,212,255,0.12); border: 1px solid rgba(0,212,255,0.25);
+    }
+    #sla-avatar svg { width: 22px; height: 22px; }
     #sla-header-text { flex: 1; min-width: 0; }
     #sla-header-text strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
     #sla-header-text span { font-size: 14px; color: var(--sla-text-2); }
@@ -277,13 +281,46 @@
   document.head.appendChild(style);
 
   // ── Build DOM ───────────────────────────────────────────────────────────────
-  // ScaleLab mark, same drawing as the site's #mark symbol. Lines take the text colour.
-  const mark = (className = "") => `
-    <svg class="${className}" viewBox="0 0 56 56" fill="none" stroke="currentColor" aria-hidden="true">
-      <path d="M28 4l24 13v22L28 52 4 39V17z" stroke-width="2"/>
-      <path d="M28 14l16 9v10l-16 9-16-9V23zM4 17l8 6M52 17l-8 6M4 39l8-6M52 39l-8-6M28 4v10M28 52V42" stroke-width="1.25"/>
-      <g fill="currentColor" stroke="none"><circle cx="28" cy="4" r="3"/><circle cx="52" cy="17" r="3"/><circle cx="52" cy="39" r="3"/><circle cx="28" cy="52" r="3"/><circle cx="4" cy="39" r="3"/><circle cx="4" cy="17" r="3"/></g>
-      <circle cx="28" cy="28" r="5" fill="currentColor" stroke="none"/>
+  // ScaleLab hex mark — same icon used across scalelabai.ca
+  const HEX_LOGO = `
+    <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="28,4 52,17 52,39 28,52 4,39 4,17" stroke="#00D4FF" stroke-width="1.5" fill="none"/>
+      <polygon points="28,14 44,23 44,33 28,42 12,33 12,23" stroke="#00D4FF" stroke-width="1" fill="none" opacity="0.5"/>
+      <line x1="4"  y1="17" x2="12" y2="23" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+      <line x1="52" y1="17" x2="44" y2="23" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+      <line x1="4"  y1="39" x2="12" y2="33" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+      <line x1="52" y1="39" x2="44" y2="33" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+      <line x1="28" y1="4"  x2="28" y2="14" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+      <line x1="28" y1="52" x2="28" y2="42" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+      <circle cx="28" cy="28" r="4"   fill="#00D4FF" opacity="0.9"/>
+      <circle cx="28" cy="28" r="2"   fill="#ffffff"/>
+      <circle cx="28" cy="4"  r="2.5" fill="#00D4FF"/>
+      <circle cx="52" cy="17" r="2.5" fill="#00D4FF"/>
+      <circle cx="52" cy="39" r="2.5" fill="#00D4FF"/>
+      <circle cx="28" cy="52" r="2.5" fill="#00D4FF"/>
+      <circle cx="4"  cy="39" r="2.5" fill="#00D4FF"/>
+      <circle cx="4"  cy="17" r="2.5" fill="#00D4FF"/>
+    </svg>`;
+
+  // Dark variant for the launcher bubble (solid cyan background needs dark contrast)
+  const HEX_LOGO_DARK = `
+    <svg class="sla-icon-chat" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="28,4 52,17 52,39 28,52 4,39 4,17" stroke="#020D18" stroke-width="2" fill="none"/>
+      <polygon points="28,14 44,23 44,33 28,42 12,33 12,23" stroke="#020D18" stroke-width="1.4" fill="none" opacity="0.6"/>
+      <line x1="4"  y1="17" x2="12" y2="23" stroke="#020D18" stroke-width="1.4" opacity="0.7"/>
+      <line x1="52" y1="17" x2="44" y2="23" stroke="#020D18" stroke-width="1.4" opacity="0.7"/>
+      <line x1="4"  y1="39" x2="12" y2="33" stroke="#020D18" stroke-width="1.4" opacity="0.7"/>
+      <line x1="52" y1="39" x2="44" y2="33" stroke="#020D18" stroke-width="1.4" opacity="0.7"/>
+      <line x1="28" y1="4"  x2="28" y2="14" stroke="#020D18" stroke-width="1.4" opacity="0.7"/>
+      <line x1="28" y1="52" x2="28" y2="42" stroke="#020D18" stroke-width="1.4" opacity="0.7"/>
+      <circle cx="28" cy="28" r="4.5" fill="#020D18"/>
+      <circle cx="28" cy="28" r="2"   fill="#00D4FF"/>
+      <circle cx="28" cy="4"  r="3" fill="#020D18"/>
+      <circle cx="52" cy="17" r="3" fill="#020D18"/>
+      <circle cx="52" cy="39" r="3" fill="#020D18"/>
+      <circle cx="28" cy="52" r="3" fill="#020D18"/>
+      <circle cx="4"  cy="39" r="3" fill="#020D18"/>
+      <circle cx="4"  cy="17" r="3" fill="#020D18"/>
     </svg>`;
 
   // Chat window
@@ -295,7 +332,7 @@
   win.setAttribute("aria-hidden", "true");
   win.innerHTML = `
     <div id="sla-header">
-      <div id="sla-avatar">${mark()}</div>
+      <div id="sla-avatar">${HEX_LOGO}</div>
       <div id="sla-header-text">
         <strong>ScaleLab AI</strong>
         <span>Website assistant</span>
@@ -321,7 +358,7 @@
   launcher.innerHTML = `
     <div id="sla-tooltip" aria-hidden="true">Questions? Ask ScaleLab.</div>
     <button id="sla-bubble" aria-label="Open chat" aria-expanded="false" aria-controls="sla-window">
-      ${mark("sla-icon-chat")}
+      ${HEX_LOGO_DARK}
       <svg class="sla-icon-close" viewBox="0 0 24 24">
         <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
       </svg>

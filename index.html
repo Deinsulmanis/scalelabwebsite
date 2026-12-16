@@ -23,6 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Mona+Sans:wght@400..600&display=swap" rel="stylesheet" />
+  <!-- Logo lettering only: just the letters in "ScaleLab AI" -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&text=ScaleLab%20AI&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://scalelabai.ca/" />
@@ -137,13 +139,25 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ScaleLab mark, drawn once and reused. Lines follow the text colour; the centre is .mark-core. -->
+  <!-- The ScaleLab logo mark, drawn once and reused in the nav and footer. Original artwork: do not restyle. -->
   <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="mark" viewBox="0 0 56 56" fill="none" stroke="currentColor">
-      <path d="M28 4l24 13v22L28 52 4 39V17z" stroke-width="2"/>
-      <path d="M28 14l16 9v10l-16 9-16-9V23zM4 17l8 6M52 17l-8 6M4 39l8-6M52 39l-8-6M28 4v10M28 52V42" stroke-width="1.25"/>
-      <g fill="currentColor" stroke="none"><circle cx="28" cy="4" r="3"/><circle cx="52" cy="17" r="3"/><circle cx="52" cy="39" r="3"/><circle cx="28" cy="52" r="3"/><circle cx="4" cy="39" r="3"/><circle cx="4" cy="17" r="3"/></g>
-      <circle class="mark-core" cx="28" cy="28" r="5" stroke="none"/>
+    <symbol id="mark" viewBox="0 0 56 56" fill="none">
+      <polygon points="28,4 52,17 52,39 28,52 4,39 4,17" stroke="#00D4FF" stroke-width="1.5" fill="none"/>
+      <polygon points="28,14 44,23 44,33 28,42 12,33 12,23" stroke="#00D4FF" stroke-width="1" fill="none" opacity="0.5"/>
+      <line x1="4"  y1="17" x2="12" y2="23" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+      <line x1="52" y1="17" x2="44" y2="23" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+      <line x1="4"  y1="39" x2="12" y2="33" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+      <line x1="52" y1="39" x2="44" y2="33" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+      <line x1="28" y1="4"  x2="28" y2="14" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+      <line x1="28" y1="52" x2="28" y2="42" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+      <circle cx="28" cy="28" r="4"   fill="#00D4FF" opacity="0.9"/>
+      <circle cx="28" cy="28" r="2"   fill="#ffffff"/>
+      <circle cx="28" cy="4"  r="2.5" fill="#00D4FF"/>
+      <circle cx="52" cy="17" r="2.5" fill="#00D4FF"/>
+      <circle cx="52" cy="39" r="2.5" fill="#00D4FF"/>
+      <circle cx="28" cy="52" r="2.5" fill="#00D4FF"/>
+      <circle cx="4"  cy="39" r="2.5" fill="#00D4FF"/>
+      <circle cx="4"  cy="17" r="2.5" fill="#00D4FF"/>
     </symbol>
   </svg>
 
@@ -177,7 +191,8 @@
   <main id="main">
 
   <!-- 1. HERO: an annotated cold email. The margin notes are the services; the reply is the bright block. -->
-  <section class="hero" id="top" aria-labelledby="heroTitle">
+  <section class="hero" id="top" aria-labelledby="heroTitle" data-hex-light>
+    <div class="hero-mark" aria-hidden="true"></div>
     <div class="container">
       <h1 class="hero-headline" id="heroTitle">Cold email that gets&nbsp;answered.</h1>
 
@@ -215,7 +230,7 @@
               <p class="letter-part letter-part--quiet"><span class="letter-key">4 days later</span>One thought on Surrey before it opens…</p>
               <p class="letter-note"><strong>Follow-ups</strong> Sent when the first goes quiet.</p>
             </li>
-            <li class="letter-row letter-row--reply">
+            <li class="letter-row letter-row--reply sl-watch">
               <div class="letter-part">
                 <p class="letter-from">Dana replied</p>
                 <p class="letter-reply">Good timing, we're behind on exactly this. Does Tuesday at 10 work?</p>
@@ -404,7 +419,7 @@
       </div>
 
       <div class="layers">
-        <section class="layer-group" data-temp="1" aria-labelledby="phase1">
+        <section class="layer-group sl-watch" data-temp="1" aria-labelledby="phase1">
           <h3 class="layer-phase" id="phase1">Intelligence</h3>
           <ul>
             <li class="layer"><span class="layer-id">L01</span><h4>Target market</h4><p>Define the ideal customer profile, geography, company characteristics and decision-makers.</p><span class="layer-out">Ideal customer profile</span></li>
@@ -412,14 +427,14 @@
             <li class="layer"><span class="layer-id">L03</span><h4>Enrichment</h4><p>Add company, market, role and contextual information to each prospect.</p><span class="layer-out">Context per prospect</span></li>
           </ul>
         </section>
-        <section class="layer-group" data-temp="2" aria-labelledby="phase2">
+        <section class="layer-group sl-watch" data-temp="2" aria-labelledby="phase2">
           <h3 class="layer-phase" id="phase2">Engagement</h3>
           <ul>
             <li class="layer"><span class="layer-id">L04</span><h4>Personalization</h4><p>Write each email from what is actually known about the prospect, not a mail-merge field.</p><span class="layer-out">Prospect-specific copy</span></li>
             <li class="layer"><span class="layer-id">L05</span><h4>Sending infrastructure</h4><p>Dedicated outbound domains and inboxes with SPF, DKIM and DMARC, per-inbox daily limits and sending windows. Senders that land in spam or on a blocklist are pulled. Your main domain is never used.</p><span class="layer-out">Protected sending</span></li>
           </ul>
         </section>
-        <section class="layer-group" data-temp="3" aria-labelledby="phase3">
+        <section class="layer-group sl-watch" data-temp="3" aria-labelledby="phase3">
           <h3 class="layer-phase" id="phase3">Conversion</h3>
           <ul>
             <li class="layer"><span class="layer-id">L06</span><h4>Reply detection</h4><p>Capture every response and classify it: interest, question, referral, not now, opt-out. Bounces and opt-outs are suppressed automatically.</p><span class="layer-out">Classified replies</span></li>
@@ -427,7 +442,7 @@
             <li class="layer"><span class="layer-id">L08</span><h4>Meeting</h4><p>Route qualified prospects to the right calendar while interest is high.</p><span class="layer-out">Booked meeting</span></li>
           </ul>
         </section>
-        <section class="layer-group" data-temp="4" aria-labelledby="phase4">
+        <section class="layer-group sl-watch" data-temp="4" aria-labelledby="phase4">
           <h3 class="layer-phase" id="phase4">Measurement</h3>
           <ul>
             <li class="layer"><span class="layer-id">L09</span><h4>Attribution</h4><p>Track which campaign, email and conversation produced each reply and meeting.</p><span class="layer-out">Campaign to meeting</span></li>
@@ -483,8 +498,8 @@
         <p class="section-sub">Two runs from start to finish: an outbound reply that becomes a booked meeting, and a web inquiry that reaches your team with its record and follow-up already in place.</p>
       </div>
 
-      <div class="runs sl-reveal">
-        <article class="run">
+      <div class="runs">
+        <article class="run sl-reveal">
           <h3>Outbound reply to qualified meeting</h3>
           <ol>
             <li><span class="run-time">09:12:04</span><span class="run-tag">Reply</span><span class="run-text">Prospect replies to step 2 of a campaign asking how the service works</span></li>
@@ -493,7 +508,7 @@
             <li class="is-warm"><span class="run-time">09:31:12</span><span class="run-tag">Booked</span><span class="run-text">Meeting booked and attributed to campaign, step and conversation</span></li>
           </ol>
         </article>
-        <article class="run">
+        <article class="run sl-reveal">
           <h3>Inbound web inquiry</h3>
           <ol>
             <li><span class="run-time">18:47:10</span><span class="run-tag">Form</span><span class="run-text">Visitor submits a service-area and project inquiry</span></li>
@@ -592,7 +607,7 @@
   </section>
 
   <!-- 12. FINAL CTA -->
-  <section class="final-cta" id="book" aria-labelledby="finalTitle">
+  <section class="final-cta" id="book" aria-labelledby="finalTitle" data-hex-light>
     <div class="container final-layout">
       <div>
         <h2 class="final-title" id="finalTitle">See if cold email will work <span class="cyan">for your market.</span></h2>
@@ -607,6 +622,7 @@
         </ul>
       </div>
     </div>
+    <div class="horizon sl-watch" aria-hidden="true"></div>
   </section>
 
   <!-- CONTACT (message form, not a booking) -->

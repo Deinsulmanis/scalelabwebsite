@@ -58,7 +58,9 @@ document.addEventListener('keydown', (event) => {
 });
 window.addEventListener('resize', () => { if (window.innerWidth > 960) setMenu(false); });
 
-// SCROLL REVEAL — watches .sl-reveal and adds .is-visible
+// SCROLL REVEAL — adds .is-visible once an element is reached. .sl-reveal fades in;
+// .sl-watch only gets the class, which starts its own effect in style.css.
+const revealTargets = document.querySelectorAll('.sl-reveal, .sl-watch');
 if ('IntersectionObserver' in window && !prefersReducedMotion) {
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -68,9 +70,56 @@ if ('IntersectionObserver' in window && !prefersReducedMotion) {
       }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-  document.querySelectorAll('.sl-reveal').forEach((el) => revealObserver.observe(el));
+  revealTargets.forEach((el) => revealObserver.observe(el));
 } else {
-  document.querySelectorAll('.sl-reveal').forEach((el) => el.classList.add('is-visible'));
+  revealTargets.forEach((el) => el.classList.add('is-visible'));
+}
+
+// CURSOR LIGHT — a soft patch of the logo's hexagon lattice trails the mouse across
+// [data-hex-light] sections. Mouse only: never on touch screens or with reduced motion.
+// The patch moves one way and its pattern the other, so the lattice itself stays still.
+if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const TILE_WIDTH = 60;
+  const TILE_HEIGHT = 87.5;  // one repeat of the lattice, as in style.css
+  const wrap = (value, size) => ((value % size) + size) % size;
+
+  document.querySelectorAll('[data-hex-light]').forEach((section) => {
+    const light = document.createElement('div');
+    const lattice = document.createElement('span');
+    light.className = 'hex-light';
+    light.setAttribute('aria-hidden', 'true');
+    light.append(lattice);
+    section.prepend(light);
+
+    const at = { x: 0, y: 0 };
+    const target = { x: 0, y: 0 };
+    let frame = 0;
+
+    const place = () => {
+      light.style.transform = `translate3d(${at.x}px, ${at.y}px, 0)`;
+      lattice.style.transform = `translate3d(${-wrap(at.x, TILE_WIDTH)}px, ${-wrap(at.y, TILE_HEIGHT)}px, 0)`;
+    };
+    const follow = () => {
+      at.x += (target.x - at.x) * 0.14;
+      at.y += (target.y - at.y) * 0.14;
+      place();
+      const settled = Math.abs(target.x - at.x) < 0.5 && Math.abs(target.y - at.y) < 0.5;
+      frame = settled ? 0 : requestAnimationFrame(follow);
+    };
+
+    section.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      const box = section.getBoundingClientRect();
+      target.x = event.clientX - box.left;
+      target.y = event.clientY - box.top;
+      if (!light.classList.contains('is-on')) {  // appear under the cursor instead of flying in
+        Object.assign(at, target);
+        light.classList.add('is-on');
+      }
+      if (!frame) frame = requestAnimationFrame(follow);
+    }, { passive: true });
+    section.addEventListener('pointerleave', () => light.classList.remove('is-on'));
+  });
 }
 
 // FORM VALIDATION — shared by the contact form and the booking questions.
