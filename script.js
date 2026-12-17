@@ -58,7 +58,9 @@ document.addEventListener('keydown', (event) => {
 });
 window.addEventListener('resize', () => { if (window.innerWidth > 960) setMenu(false); });
 
-// SCROLL REVEAL — watches .sl-reveal and adds .is-visible
+// SCROLL REVEAL — adds .is-visible once an element is reached. .sl-reveal fades in;
+// .sl-watch only gets the class, which starts its own effect in style.css.
+const revealTargets = document.querySelectorAll('.sl-reveal, .sl-watch');
 if ('IntersectionObserver' in window && !prefersReducedMotion) {
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -68,9 +70,56 @@ if ('IntersectionObserver' in window && !prefersReducedMotion) {
       }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-  document.querySelectorAll('.sl-reveal').forEach((el) => revealObserver.observe(el));
+  revealTargets.forEach((el) => revealObserver.observe(el));
 } else {
-  document.querySelectorAll('.sl-reveal').forEach((el) => el.classList.add('is-visible'));
+  revealTargets.forEach((el) => el.classList.add('is-visible'));
+}
+
+// CURSOR LIGHT — a soft patch of the logo's hexagon lattice trails the mouse across
+// [data-hex-light] sections. Mouse only: never on touch screens or with reduced motion.
+// The patch moves one way and its pattern the other, so the lattice itself stays still.
+if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const TILE_WIDTH = 60;
+  const TILE_HEIGHT = 87.5;  // one repeat of the lattice, as in style.css
+  const wrap = (value, size) => ((value % size) + size) % size;
+
+  document.querySelectorAll('[data-hex-light]').forEach((section) => {
+    const light = document.createElement('div');
+    const lattice = document.createElement('span');
+    light.className = 'hex-light';
+    light.setAttribute('aria-hidden', 'true');
+    light.append(lattice);
+    section.prepend(light);
+
+    const at = { x: 0, y: 0 };
+    const target = { x: 0, y: 0 };
+    let frame = 0;
+
+    const place = () => {
+      light.style.transform = `translate3d(${at.x}px, ${at.y}px, 0)`;
+      lattice.style.transform = `translate3d(${-wrap(at.x, TILE_WIDTH)}px, ${-wrap(at.y, TILE_HEIGHT)}px, 0)`;
+    };
+    const follow = () => {
+      at.x += (target.x - at.x) * 0.14;
+      at.y += (target.y - at.y) * 0.14;
+      place();
+      const settled = Math.abs(target.x - at.x) < 0.5 && Math.abs(target.y - at.y) < 0.5;
+      frame = settled ? 0 : requestAnimationFrame(follow);
+    };
+
+    section.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      const box = section.getBoundingClientRect();
+      target.x = event.clientX - box.left;
+      target.y = event.clientY - box.top;
+      if (!light.classList.contains('is-on')) {  // appear under the cursor instead of flying in
+        Object.assign(at, target);
+        light.classList.add('is-on');
+      }
+      if (!frame) frame = requestAnimationFrame(follow);
+    }, { passive: true });
+    section.addEventListener('pointerleave', () => light.classList.remove('is-on'));
+  });
 }
 
 // FORM VALIDATION — shared by the contact form and the booking questions.
@@ -344,31 +393,31 @@ document.querySelectorAll('[data-solution]').forEach((link) => {
 const CREATIVE_DIAGRAMS = {
   // Stacked layers: targeting → sending.
   stack: `<svg class="creative-diagram" viewBox="0 0 320 180" fill="none" aria-hidden="true">
-      <g stroke="rgba(0,212,255,0.55)" stroke-width="1">
+      <g stroke="currentColor" stroke-opacity="0.55" stroke-width="1">
         <rect x="70" y="16" width="180" height="24" rx="6"/><rect x="70" y="52" width="180" height="24" rx="6"/>
-        <rect x="70" y="88" width="180" height="24" rx="6"/><rect x="70" y="124" width="180" height="24" rx="6" stroke="#00D4FF"/>
+        <rect x="70" y="88" width="180" height="24" rx="6"/><rect x="70" y="124" width="180" height="24" rx="6" stroke="currentColor"/>
       </g>
-      <g fill="#00D4FF"><circle cx="86" cy="28" r="3"/><circle cx="86" cy="64" r="3"/><circle cx="86" cy="100" r="3"/><circle cx="86" cy="136" r="3"/></g>
-      <g stroke="rgba(0,212,255,0.25)" stroke-width="6" stroke-linecap="round"><path d="M100 28h80M100 64h110M100 100h64M100 136h96"/></g>
-      <path d="M260 28v108" stroke="rgba(0,212,255,0.4)" stroke-dasharray="3 4"/>
+      <g fill="currentColor"><circle cx="86" cy="28" r="3"/><circle cx="86" cy="64" r="3"/><circle cx="86" cy="100" r="3"/><circle cx="86" cy="136" r="3"/></g>
+      <g stroke="currentColor" stroke-opacity="0.25" stroke-width="6" stroke-linecap="round"><path d="M100 28h80M100 64h110M100 100h64M100 136h96"/></g>
+      <path d="M260 28v108" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="3 4"/>
     </svg>`,
   // Replies branching into qualified / not now / opt-out, one path to a calendar.
   reply: `<svg class="creative-diagram" viewBox="0 0 320 180" fill="none" aria-hidden="true">
-      <rect x="20" y="74" width="64" height="32" rx="6" stroke="rgba(0,212,255,0.55)"/>
-      <g stroke="rgba(0,212,255,0.4)"><path d="M84 90h32M116 90c20 0 20-52 44-52M116 90h44M116 90c20 0 20 52 44 52"/></g>
-      <g stroke="rgba(0,212,255,0.4)"><rect x="160" y="24" width="60" height="28" rx="6" stroke="#00D4FF"/><rect x="160" y="76" width="60" height="28" rx="6"/><rect x="160" y="128" width="60" height="28" rx="6"/></g>
-      <path d="M220 38h36" stroke="#00D4FF"/>
-      <rect x="256" y="18" width="44" height="40" rx="6" stroke="#00D4FF"/>
-      <path d="M256 30h44" stroke="#00D4FF"/><circle cx="278" cy="44" r="4" fill="#00D4FF"/>
-      <g fill="rgba(0,212,255,0.3)"><rect x="30" y="86" width="44" height="8" rx="4"/></g>
+      <rect x="20" y="74" width="64" height="32" rx="6" stroke="currentColor" stroke-opacity="0.55"/>
+      <g stroke="currentColor" stroke-opacity="0.4"><path d="M84 90h32M116 90c20 0 20-52 44-52M116 90h44M116 90c20 0 20 52 44 52"/></g>
+      <g stroke="currentColor" stroke-opacity="0.4"><rect x="160" y="24" width="60" height="28" rx="6" stroke="currentColor"/><rect x="160" y="76" width="60" height="28" rx="6"/><rect x="160" y="128" width="60" height="28" rx="6"/></g>
+      <path d="M220 38h36" stroke="currentColor"/>
+      <rect x="256" y="18" width="44" height="40" rx="6" stroke="currentColor"/>
+      <path d="M256 30h44" stroke="currentColor"/><circle cx="278" cy="44" r="4" fill="currentColor"/>
+      <g fill="currentColor" fill-opacity="0.3"><rect x="30" y="86" width="44" height="8" rx="4"/></g>
     </svg>`,
   // Five connected stages with a feedback loop.
   system: `<svg class="creative-diagram" viewBox="0 0 320 180" fill="none" aria-hidden="true">
-      <path d="M40 80h240" stroke="rgba(0,212,255,0.5)"/>
-      <path d="M40 92c0 50 240 50 240 0" stroke="rgba(0,212,255,0.35)" stroke-dasharray="3 4"/>
-      <g stroke="#00D4FF" fill="#010810"><circle cx="40" cy="80" r="10"/><circle cx="100" cy="80" r="10"/><circle cx="160" cy="80" r="10"/><circle cx="220" cy="80" r="10"/><circle cx="280" cy="80" r="10"/></g>
-      <g fill="#00D4FF"><circle cx="40" cy="80" r="4"/><circle cx="100" cy="80" r="4"/><circle cx="160" cy="80" r="4"/><circle cx="220" cy="80" r="4"/><circle cx="280" cy="80" r="4"/></g>
-      <g fill="rgba(0,212,255,0.3)"><rect x="24" y="44" width="32" height="6" rx="3"/><rect x="84" y="44" width="32" height="6" rx="3"/><rect x="144" y="44" width="32" height="6" rx="3"/><rect x="204" y="44" width="32" height="6" rx="3"/><rect x="264" y="44" width="32" height="6" rx="3"/></g>
+      <path d="M40 80h240" stroke="currentColor" stroke-opacity="0.5"/>
+      <path d="M40 92c0 50 240 50 240 0" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3 4"/>
+      <g stroke="currentColor" fill="#0D1E35"><circle cx="40" cy="80" r="10"/><circle cx="100" cy="80" r="10"/><circle cx="160" cy="80" r="10"/><circle cx="220" cy="80" r="10"/><circle cx="280" cy="80" r="10"/></g>
+      <g fill="currentColor"><circle cx="40" cy="80" r="4"/><circle cx="100" cy="80" r="4"/><circle cx="160" cy="80" r="4"/><circle cx="220" cy="80" r="4"/><circle cx="280" cy="80" r="4"/></g>
+      <g fill="currentColor" fill-opacity="0.3"><rect x="24" y="44" width="32" height="6" rx="3"/><rect x="84" y="44" width="32" height="6" rx="3"/><rect x="144" y="44" width="32" height="6" rx="3"/><rect x="204" y="44" width="32" height="6" rx="3"/><rect x="264" y="44" width="32" height="6" rx="3"/></g>
     </svg>`,
 };
 const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
@@ -408,7 +457,7 @@ function renderCreative(item) {
 
   card.innerHTML = `${frame}
     <div class="creative-body">
-      <p class="creative-kicker mono">${escapeHTML(item.kicker)}</p>
+      <p class="creative-kicker">${escapeHTML(item.kicker)}</p>
       <h3>${escapeHTML(item.title)}</h3>
       <p>${escapeHTML(item.description)}</p>
       ${cta}
